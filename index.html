@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="John Doan portfolio - CS at Georgia Tech, full-stack tools, software systems, and thoughtful product engineering." />
+  <title>John Doan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-nav>
+    <a class="brand" href="#harbor" aria-label="John Doan home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>John Doan</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#harbor" data-section-link="harbor">About</a>
+      <a href="#projects" data-section-link="projects">Projects</a>
+      <a href="#experience" data-section-link="experience">Experience</a>
+      <a href="#skills" data-section-link="skills">Skills</a>
+      <a href="#contact" data-section-link="contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="map-toggle" type="button" data-map-open aria-label="Open map view">Map</button>
+      <a class="nav-resume" href="resume.pdf" aria-label="Open resume">Resume</a>
+    </div>
+  </header>
+
+  <div class="global-ripple-layer" data-ripple-surface aria-hidden="true"></div>
+
+  <section class="map-view" data-map-view aria-hidden="true" aria-labelledby="map-view-title">
+    <div class="map-view-panel">
+      <div class="map-view-header">
+        <h2 id="map-view-title">Map View</h2>
+        <button class="dialog-close" type="button" data-map-close aria-label="Close map view">Close</button>
+      </div>
+      <div class="map-ocean">
+        <a class="map-about-island" href="#harbor" data-map-link>
+          <span>About Me</span>
+        </a>
+        <a class="map-stop map-stop-projects" href="#projects" data-map-link>Projects</a>
+        <a class="map-stop map-stop-experience" href="#experience" data-map-link>Experience</a>
+        <a class="map-stop map-stop-skills" href="#skills" data-map-link>Skills</a>
+        <a class="map-stop map-stop-contact" href="#contact" data-map-link>Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="voyage-layer" aria-hidden="true">
+    <div class="route-line"></div>
+    <div class="route-ring"></div>
+    <div class="scroll-boat" data-scroll-boat>
+      <svg viewBox="0 0 96 86" role="img">
+        <path class="boat-sail" d="M48 8v42H18c5-18 16-31 30-42Z" />
+        <path class="boat-sail sail-alt" d="M52 14v36h27C73 33 64 21 52 14Z" />
+        <path class="boat-flag" d="M50 7h22l-8 8 8 8H50Z" />
+        <path class="boat-hull" d="M10 53h75c-6 17-19 25-38 25-18 0-31-8-37-25Z" />
+      </svg>
+    </div>
+  </div>
+
+  <aside class="compass-nav" aria-label="Section progress">
+    <div class="compass-face" data-compass>
+      <span class="needle"></span>
+    </div>
+    <span class="compass-label" data-compass-label>Harbor</span>
+  </aside>
+
+  <main id="main">
+    <section class="hero section-band about-entry-section" id="harbor" data-section="harbor"
+      aria-labelledby="hero-title">
+      <div class="hero-water">
+        <div class="map-current current-one"></div>
+        <div class="map-current current-two"></div>
+        <div class="map-current current-three"></div>
+      </div>
+
+      <div class="section-inner hero-grid">
+        <div class="hero-copy about-island">
+          <p class="eyebrow">Harbor</p>
+          <h1 id="hero-title">John Doan</h1>
+          <p class="hero-school">CS @ Georgia Tech</p>
+          <p class="hero-statement">
+            I build full-stack tools and thoughtful software systems for real users.
+          </p>
+          <div class="hero-actions" aria-label="Portfolio links">
+            <a class="button button-primary explore-dock" href="#projects" data-explore-waters>
+              <span class="dock-planks" aria-hidden="true"></span>
+              Explore the waters
+            </a>
+            <a class="button button-secondary" href="https://github.com/johndoan">GitHub</a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/johndoan/">LinkedIn</a>
+            <a class="button button-secondary" href="resume.pdf">Resume</a>
+          </div>
+        </div>
+
+        <div class="harbor-scene island-orbit" aria-label="A quiet nautical map scene">
+          <div class="dock">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <button class="bottle" type="button" data-fortune-trigger aria-label="Open today's fortune">
+            <span class="bottle-glass"></span>
+            <span class="bottle-cork"></span>
+          </button>
+          <div class="hero-boat" aria-hidden="true">
+            <svg viewBox="0 0 96 86">
+              <path class="boat-sail" d="M48 8v42H18c5-18 16-31 30-42Z" />
+              <path class="boat-sail sail-alt" d="M52 14v36h27C73 33 64 21 52 14Z" />
+              <path class="boat-flag" d="M50 7h22l-8 8 8 8H50Z" />
+              <path class="boat-hull" d="M10 53h75c-6 17-19 25-38 25-18 0-31-8-37-25Z" />
+            </svg>
+          </div>
+          <div class="map-label label-dock">Dock 01</div>
+          <div class="map-label label-current">Calm current</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band water-stop projects-section" id="projects" data-section="projects"
+      aria-labelledby="projects-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Project Islands</p>
+          <h2 id="projects-title">Selected Work</h2>
+          <p>
+            A selection of builds across product interfaces, data tools, and systems coursework.
+          </p>
+          <a class="return-dock" href="#harbor" data-return-dock>
+            <span class="dock-planks" aria-hidden="true"></span>
+            Return to island
+          </a>
+        </div>
+
+        <div class="island-map" aria-hidden="true">
+          <span class="island island-a"></span>
+          <span class="island island-b"></span>
+          <span class="island island-c"></span>
+          <span class="island island-d"></span>
+        </div>
+
+        <div class="projects-grid" data-project-grid></div>
+      </div>
+    </section>
+
+    <section class="section-band water-stop log-section" id="experience" data-section="experience"
+      aria-labelledby="experience-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Ship Log</p>
+          <h2 id="experience-title">Experience & Involvement</h2>
+          <p>
+            A focused logbook of technical work, research, leadership, and teams.
+          </p>
+          <a class="return-dock" href="#harbor" data-return-dock>
+            <span class="dock-planks" aria-hidden="true"></span>
+            Return to island
+          </a>
+        </div>
+
+        <div class="timeline" aria-label="Experience timeline">
+          <article class="log-entry">
+            <div class="log-date">2026</div>
+            <div>
+              <h3>Georgia Tech Computer Science</h3>
+              <p class="log-meta">Software engineering, systems, and applied computing</p>
+              <p>
+                Studying computer science with a focus on building practical software
+                systems that are clear, reliable, and useful.
+              </p>
+            </div>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-date">2025</div>
+            <div>
+              <h3>Coursework & Project Development</h3>
+              <p class="log-meta">Systems, data structures, algorithms, software design</p>
+              <p>
+                Built and tested production-style assignments with attention to correctness,
+                performance, and readable implementation.
+              </p>
+            </div>
+          </article>
+
+          <article class="log-entry">
+            <div class="log-date">2024</div>
+            <div>
+              <h3>Collaboration & Involvement</h3>
+              <p class="log-meta">Engineering teams, peer learning, project delivery</p>
+              <p>
+                Collaborated across design and engineering tasks, turning early ideas into
+                demos, documentation, and working software.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band water-stop skills-section" id="skills" data-section="skills"
+      aria-labelledby="skills-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Map Room</p>
+          <h2 id="skills-title">Skills & Coursework</h2>
+          <p>
+            Practical tools and academic foundations for building dependable software.
+          </p>
+          <a class="return-dock" href="#harbor" data-return-dock>
+            <span class="dock-planks" aria-hidden="true"></span>
+            Return to island
+          </a>
+        </div>
+
+        <div class="skills-map">
+          <article class="skill-cluster north">
+            <span class="direction">N</span>
+            <h3>Frontend</h3>
+            <p>React, TypeScript, HTML, CSS, responsive UI, accessibility</p>
+          </article>
+
+          <article class="skill-cluster east">
+            <span class="direction">E</span>
+            <h3>Backend</h3>
+            <p>Python, Node.js, REST APIs, Postgres, authentication, testing</p>
+          </article>
+
+          <article class="skill-cluster south">
+            <span class="direction">S</span>
+            <h3>Systems & Data</h3>
+            <p>Java, C/C++, algorithms, data structures, Linux, Git</p>
+          </article>
+
+          <article class="skill-cluster west">
+            <span class="direction">W</span>
+            <h3>Coursework</h3>
+            <p>Object-oriented design, computer organization, linear algebra, statistics</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band water-stop contact-section" id="contact" data-section="contact"
+      aria-labelledby="contact-title">
+      <div class="section-inner contact-grid">
+        <div>
+          <p class="eyebrow">Lighthouse</p>
+          <h2 id="contact-title">Let's Build Something Useful</h2>
+          <p>
+            I'm interested in software that makes complex work feel clearer, faster, and more humane.
+          </p>
+          <a class="return-dock" href="#harbor" data-return-dock>
+            <span class="dock-planks" aria-hidden="true"></span>
+            Return to island
+          </a>
+        </div>
+
+        <div class="contact-actions">
+          <a class="button button-primary" href="mailto:john.doan@gatech.edu">Email</a>
+          <a class="button button-secondary" href="https://github.com/johndoan">GitHub</a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/johndoan/">LinkedIn</a>
+          <a class="button button-secondary" href="resume.pdf">Resume</a>
+        </div>
+
+        <div class="lighthouse-scene" aria-hidden="true">
+          <div class="lighthouse-beam"></div>
+          <div class="lighthouse">
+            <span class="light"></span>
+            <span class="tower"></span>
+            <span class="base"></span>
+          </div>
+          <div class="arrival-boat">
+            <svg viewBox="0 0 96 86">
+              <path class="boat-sail" d="M48 8v42H18c5-18 16-31 30-42Z" />
+              <path class="boat-sail sail-alt" d="M52 14v36h27C73 33 64 21 52 14Z" />
+              <path class="boat-flag" d="M50 7h22l-8 8 8 8H50Z" />
+              <path class="boat-hull" d="M10 53h75c-6 17-19 25-38 25-18 0-31-8-37-25Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="fortune-dialog" data-fortune-dialog>
+    <button class="dialog-close" type="button" data-dialog-close aria-label="Close fortune">Close</button>
+    <p class="eyebrow">Message in a Bottle</p>
+    <h2>Today's fortune</h2>
+    <p data-fortune-text></p>
+  </dialog>
+
+  <div class="project-panel" data-project-panel aria-hidden="true">
+    <button class="panel-backdrop" type="button" data-panel-close aria-label="Close project details"></button>
+    <article class="panel-content" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <button class="dialog-close" type="button" data-panel-close aria-label="Close project details">Close</button>
+      <div class="panel-screenshot" data-panel-visual></div>
+      <p class="eyebrow" data-panel-kicker>Project Island</p>
+      <h2 id="panel-title" data-panel-title></h2>
+      <p data-panel-description></p>
+      <div class="tag-row" data-panel-tags></div>
+      <div class="panel-links">
+        <a class="button button-primary" data-panel-primary href="#">View Project</a>
+        <a class="button button-secondary" data-panel-secondary href="#">Source</a>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
