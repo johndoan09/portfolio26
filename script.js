@@ -1,81 +1,125 @@
 const portfolioData = {
   projects: [
     {
-      title: "Campus Course Planner",
-      summary: "A planning tool for comparing courses, prerequisites, and semester load before registration.",
+      title: "Spooky Scary Scram",
+      summary: "An interactive suspense game where players guide a mouse to cheese before a cat reaches milk.",
       description:
-        "A full-stack planning surface built around fast scanning, editable semester groups, and clear prerequisite context. Replace this placeholder with your strongest deployed project.",
-      tags: ["React", "TypeScript", "Postgres", "UX"],
+        "This project is an interactive and thrilling adventure game that immerses players in a suspenseful chase between a mouse and cat. In this game, players step into the shoes of the clever mouse, as he embarks on a mission to reach his beloved cheese before the mischievous cat can get to his milk. Through utilizing JavaScript, HTML, and CSS, the game combines strategy, quick thinking, and an element of surprise to deliver an exciting and immersive experience.",
+      tags: ["JavaScript", "HTML/CSS", "Game Logic", "UI/UX"],
       projectUrl: "#",
       sourceUrl: "#",
       theme: "planner"
     },
     {
-      title: "ML Signal Explorer",
-      summary: "An experiment dashboard for cleaning data, training models, and reading model behavior.",
+      title: "Simple Airline Management System",
+      summary: "Normalized relational database for boarding, scheduling, and flight operations workflows.",
       description:
-        "A machine learning workflow UI focused on repeatable experiments, comparison views, and readable model summaries.",
-      tags: ["Python", "ML", "Pandas", "FastAPI"],
+        "Designed and optimized a 10+ table normalized relational schema containing 5,000+ records using ERD modeling, normalization, and integrity constraints. Authored 15+ MySQL procedures and queries with joins, subqueries, and DDL/DML to automate airline operations and reduce manual data processing.",
+      tags: ["SQL", "MySQL", "ERD", "Database Design"],
       projectUrl: "#",
       sourceUrl: "#",
       theme: "ml"
     },
     {
-      title: "Team Ops Tracker",
-      summary: "A lightweight internal tool for organizing tasks, owners, notes, and delivery status.",
+      title: "Sustainable Food Management System",
+      summary: "Android + Firebase app for pantry tracking, meal planning, and smart shopping list generation.",
       description:
-        "A collaborative project tracker emphasizing concise status, useful filters, and notes attached to delivery decisions.",
-      tags: ["React", "Node.js", "Auth", "SQL"],
-      projectUrl: "#",
-      sourceUrl: "#",
-      theme: "ops"
-    },
-    {
-      title: "Systems Visualizer",
-      summary: "A teaching aid that turns low-level program behavior into step-by-step visual states.",
-      description:
-        "An interactive visualization project for explaining execution, memory, and state transitions in a way that helps students debug their thinking.",
-      tags: ["Java", "C", "Canvas", "Teaching"],
+        "Developed a full-stack Android application in Java with Firebase to manage 500+ food and meal records, including secure login, pantry tracking, and automated shopping list workflows. Added calorie-trend visualizations with MPAndroidChart and refactored core modules using Singleton, Observer, and Strategy patterns for cleaner long-term architecture.",
+      tags: ["Java", "Android", "Firebase", "Design Patterns"],
       projectUrl: "#",
       sourceUrl: "#",
       theme: "systems"
+    },
+    {
+      title: "Ideal Course Mapping",
+      summary: "Degree-path planning tool that helps students identify optimal course sequences and graduate on time.",
+      description:
+        "This project assists students in identifying the optimal path to earning their degrees. By utilizing Microsoft Excel, data pertaining to majors and their corresponding courses was meticulously entered. Python was then employed to organize this data into a format suitable for Curricular Analytics, which facilitated the visualization and analysis of the information. Curricular Analytics enabled students to effectively plan their future college courses, empowering them to make informed decisions and graduate on schedule.",
+      tags: ["Python", "Data Engineering", "Graph Modeling", "Leadership"],
+      projectUrl: "#",
+      sourceUrl: "#",
+      theme: "ops"
     }
   ],
   experience: [
     {
-      date: "2026",
-      title: "Georgia Tech Computer Science",
-      meta: "Software engineering, systems, and applied computing",
+      date: "Aug 2023 - May 2027",
+      title: "Georgia Institute of Technology",
+      meta: "B.S. Computer Science, Minor in Fintech & Mathematics, GPA 4.0",
       body:
-        "Studying computer science with a focus on building practical software systems that are clear, reliable, and useful."
+        "Coursework and project work focused on software engineering, systems, and applied computing with a strong emphasis on technical rigor."
     },
     {
-      date: "2025",
-      title: "Coursework & Project Development",
-      meta: "Systems, data structures, algorithms, software design",
+      date: "June 2025 - Aug 2025",
+      title: "Software Engineering Intern",
+      meta: "Travelers Insurance - Engineering Development Program, Atlanta, GA",
       body:
-        "Built and tested production-style assignments with attention to correctness, performance, and readable implementation."
+        "Built automated UI test coverage in Gauge, Taiko, and JavaScript; created CI-driven Playwright and TypeScript workflows in GitHub Actions; documented onboarding and debugging runbooks; and shipped an AI-powered Jira RovoChat agent to improve sprint planning efficiency."
     },
     {
-      date: "2024",
-      title: "Collaboration & Involvement",
-      meta: "Engineering teams, peer learning, project delivery",
+      date: "Jan 2024 - May 2025",
+      title: "Team Lead | Backend/Data Engineering",
+      meta: "Ideal Course Mapping - Vertically Integrated Program, Atlanta, GA",
       body:
-        "Collaborated across design and engineering tasks, turning early ideas into demos, documentation, and working software."
+        "Led a 15-engineer team building academic planning dashboards, designed graph-based prerequisite planning in Python, and developed ingestion and normalization pipelines for 3,000+ course records."
+    },
+    {
+      date: "Sep 2022 - June 2023",
+      title: "Data Analyst / Receptionist / Medical Assistant",
+      meta: "1st Choice Injury & Rehab Clinic, Norcross, GA",
+      body:
+        "Automated monthly performance and patient-flow dashboards in Looker Studio using multi-source Google Sheets data, enabling faster reporting and more data-driven operations."
     }
   ],
   skills: {
-    Frontend: ["React", "TypeScript", "HTML", "CSS", "Responsive UI", "Accessibility"],
-    Backend: ["Python", "Node.js", "REST APIs", "Postgres", "Authentication", "Testing"],
-    Systems: ["Java", "C", "C++", "Linux", "Memory", "Debugging"],
-    "Data/ML": ["Pandas", "NumPy", "Model Evaluation", "Data Cleaning", "Statistics"],
-    Tools: ["Git", "GitHub", "Docker", "VS Code", "Figma", "CI/CD"]
+    Languages: ["Java", "Python", "JavaScript", "TypeScript", "SQL", "C", "HTML/CSS"],
+    "Frameworks & Tools": [
+      "Playwright",
+      "Gauge",
+      "Taiko",
+      "Firebase",
+      "GitHub Actions",
+      "Jira",
+      "Looker Studio",
+      "Git",
+      "MySQL"
+    ],
+    Concepts: ["Data Structures", "Algorithms", "OOP", "Databases", "CI/CD", "Testing Automation"],
+    Leadership: ["Vietnamese Student Association (Vice President)"]
   }
 };
 
 const windows = Array.from(document.querySelectorAll("[data-window]"));
 const windowTriggers = Array.from(document.querySelectorAll("[data-window-trigger]"));
-const windowCloseButtons = Array.from(document.querySelectorAll("[data-window-close]"));
+const windowLayer = document.querySelector(".window-layer");
+
+const maximizedRestore = new WeakMap();
+
+/** Stacks below dock (45) / menu (50): covers canvas + workspace only */
+const MAXIMIZED_VIEWPORT_Z = "44";
+
+function finalizeMaximizeExit(el) {
+  if (!el.classList.contains("is-maximized")) {
+    maximizedRestore.delete(el);
+    return;
+  }
+
+  el.classList.remove("is-maximized");
+  el.style.removeProperty("z-index");
+  const saved = maximizedRestore.get(el);
+  maximizedRestore.delete(el);
+  if (!saved) {
+    el.style.removeProperty("left");
+    el.style.removeProperty("top");
+    el.style.removeProperty("transform");
+  } else {
+    saved.left ? (el.style.left = saved.left) : el.style.removeProperty("left");
+    saved.top ? (el.style.top = saved.top) : el.style.removeProperty("top");
+    saved.transform ? (el.style.transform = saved.transform) : el.style.removeProperty("transform");
+  }
+  updateZoomAria(el);
+}
+
 const projectGrid = document.querySelector("[data-project-grid]");
 const experienceList = document.querySelector("[data-experience-list]");
 const skillsGrid = document.querySelector("[data-skills-grid]");
@@ -89,6 +133,116 @@ const panelSource = document.querySelector("[data-panel-source]");
 const menuClock = document.querySelector("[data-menu-clock]");
 
 let topZIndex = 10;
+
+/** Rebound in initAboutProseSteps; used when About window maximize state changes */
+let refreshAboutProseSteps = () => {};
+
+function isDesktopWindowChrome() {
+  return window.matchMedia("(min-width: 981px)").matches;
+}
+
+function updateZoomAria(winEl) {
+  const zoomBtn = winEl.querySelector("[data-window-zoom]");
+  const titleEl = winEl.querySelector(".window-title");
+  if (zoomBtn) {
+    const name = titleEl?.textContent?.trim() || "window";
+    const expanded = winEl.classList.contains("is-maximized");
+    zoomBtn.setAttribute(
+      "aria-label",
+      expanded ? `Shrink ${name} window` : `Expand ${name} window to cover workspace`
+    );
+  }
+
+  if (winEl.dataset.window === "about") {
+    refreshAboutProseSteps();
+  }
+}
+
+function exitMaximize(el) {
+  if (!el.classList.contains("is-maximized")) return;
+  finalizeMaximizeExit(el);
+}
+
+function enterMaximize(el) {
+  maximizedRestore.set(el, {
+    left: el.style.left,
+    top: el.style.top,
+    transform: el.style.transform
+  });
+  el.style.removeProperty("left");
+  el.style.removeProperty("top");
+  el.style.removeProperty("transform");
+  el.style.zIndex = MAXIMIZED_VIEWPORT_Z;
+  el.classList.add("is-maximized");
+  el.classList.remove("minimized");
+  updateZoomAria(el);
+}
+
+function toggleMinimize(id) {
+  const target = windows.find((windowElement) => windowElement.dataset.window === id);
+  if (!target || target.classList.contains("closed") || target.classList.contains("minimized")) return;
+
+  setActiveWindow(id, false);
+
+  if (target.classList.contains("is-maximized")) {
+    finalizeMaximizeExit(target);
+  }
+
+  target.classList.add("minimized");
+}
+
+function teardownWindowLayout(el) {
+  if (el.classList.contains("is-maximized")) {
+    finalizeMaximizeExit(el);
+  } else {
+    maximizedRestore.delete(el);
+    el.style.removeProperty("left");
+    el.style.removeProperty("top");
+    el.style.removeProperty("transform");
+  }
+}
+
+function applyCloseAfterLayout(target, id) {
+  target.classList.remove("minimized");
+  updateZoomAria(target);
+
+  target.classList.add("closed");
+  target.classList.remove("active");
+
+  windowTriggers.forEach((trigger) => {
+    if (trigger.dataset.windowTrigger === id) {
+      trigger.classList.remove("active");
+      trigger.classList.remove("running");
+    }
+  });
+
+  const openWindows = windows.filter((windowElement) => !windowElement.classList.contains("closed"));
+  if (!openWindows.length) return;
+
+  const preferred = openWindows.filter((windowElement) => !windowElement.classList.contains("minimized"));
+  const pool = preferred.length ? preferred : openWindows;
+  const restoreMinimized = preferred.length === 0 && pool.length > 0;
+
+  const front = pool.reduce((best, current) =>
+    parseZIndex(current) >= parseZIndex(best) ? current : best
+  );
+  setActiveWindow(front.dataset.window, false, { restoreMinimized });
+}
+
+function toggleMaximize(id) {
+  const target = windows.find((windowElement) => windowElement.dataset.window === id);
+  if (!target || target.classList.contains("closed")) return;
+  setActiveWindow(id, false);
+
+  if (target.classList.contains("is-maximized")) {
+    exitMaximize(target);
+    topZIndex += 1;
+    target.style.zIndex = String(topZIndex);
+    return;
+  }
+
+  enterMaximize(target);
+}
 
 function createTags(tags) {
   return tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
@@ -121,14 +275,61 @@ function syncDockRunningState() {
   });
 }
 
-function setActiveWindow(id, shouldFocus = true) {
+/**
+ * macOS-style dock magnification: pointer X drives a wide Gaussian so neighbors
+ * and next-neighbors scale up, with a softer falloff beyond.
+ */
+function initDockMagnification() {
+  const shell = document.querySelector(".dock-shell");
+  const tray = document.querySelector(".dock-icons");
+  if (!shell || !tray) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const SIGMA_PX = 76;
+  const MAX_BOOST = 0.2;
+  const MAX_LIFT_PX = 6;
+
+  function dockItems() {
+    return Array.from(tray.querySelectorAll(".dock-item"));
+  }
+
+  function apply(clientX) {
+    for (const el of dockItems()) {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const d = clientX - cx;
+      const g = Math.exp(-(d * d) / (2 * SIGMA_PX * SIGMA_PX));
+      const scale = 1 + MAX_BOOST * g;
+      const ty = -MAX_LIFT_PX * g;
+      el.style.transform = `translateY(${ty.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+    }
+  }
+
+  function clear() {
+    for (const el of dockItems()) {
+      el.style.removeProperty("transform");
+    }
+  }
+
+  shell.addEventListener("pointermove", (e) => apply(e.clientX), { passive: true });
+  shell.addEventListener("pointerdown", (e) => apply(e.clientX), { passive: true });
+  shell.addEventListener("pointerleave", clear);
+}
+
+function setActiveWindow(id, shouldFocus = true, { restoreMinimized = false } = {}) {
   const target = windows.find((windowElement) => windowElement.dataset.window === id);
   if (!target) return;
 
-  topZIndex += 1;
   target.classList.remove("closed");
+  if (restoreMinimized) target.classList.remove("minimized");
   target.classList.add("active");
-  target.style.zIndex = String(topZIndex);
+
+  if (target.classList.contains("is-maximized")) {
+    target.style.zIndex = MAXIMIZED_VIEWPORT_Z;
+  } else {
+    topZIndex += 1;
+    target.style.zIndex = String(topZIndex);
+  }
 
   windows.forEach((windowElement) => {
     if (windowElement !== target) windowElement.classList.remove("active");
@@ -147,23 +348,8 @@ function closeWindow(id) {
   const target = windows.find((windowElement) => windowElement.dataset.window === id);
   if (!target) return;
 
-  target.classList.add("closed");
-  target.classList.remove("active");
-
-  windowTriggers.forEach((trigger) => {
-    if (trigger.dataset.windowTrigger === id) {
-      trigger.classList.remove("active");
-      trigger.classList.remove("running");
-    }
-  });
-
-  const openWindows = windows.filter((windowElement) => !windowElement.classList.contains("closed"));
-  if (!openWindows.length) return;
-
-  const front = openWindows.reduce((best, current) =>
-    parseZIndex(current) >= parseZIndex(best) ? current : best
-  );
-  setActiveWindow(front.dataset.window, false);
+  teardownWindowLayout(target);
+  applyCloseAfterLayout(target, id);
 }
 
 function renderProjects() {
@@ -211,6 +397,126 @@ function renderSkills() {
     .join("");
 }
 
+function initProjectsTabs() {
+  const projectsWin = document.querySelector('[data-window="projects"]');
+  const tabsHost = projectsWin?.querySelector("[data-project-tabs]");
+  const panelsHost = projectsWin?.querySelector("[data-project-panels]");
+  const overviewPanel = projectsWin?.querySelector('[data-project-panel-id="overview"]');
+  if (!tabsHost || !panelsHost || !overviewPanel) return;
+
+  tabsHost.replaceChildren();
+  panelsHost.querySelectorAll('[data-project-panel-id^="project-"]').forEach((panelNode) => panelNode.remove());
+
+  const panels = [overviewPanel];
+  const tabs = [];
+
+  const overviewTab = document.createElement("button");
+  overviewTab.type = "button";
+  overviewTab.className = "about-tabs__tab is-active";
+  overviewTab.setAttribute("role", "tab");
+  overviewTab.setAttribute("aria-selected", "true");
+  overviewTab.setAttribute("aria-controls", "projects-tabpanel-overview");
+  overviewTab.tabIndex = 0;
+  overviewTab.dataset.projectTabIndex = "0";
+  overviewTab.textContent = "overview";
+  tabsHost.appendChild(overviewTab);
+  tabs.push(overviewTab);
+
+  portfolioData.projects.forEach((project, i) => {
+    const panel = document.createElement("section");
+    panel.className = "projects-tab-panel";
+    panel.setAttribute("role", "tabpanel");
+    panel.id = `projects-tabpanel-project-${i}`;
+    panel.dataset.projectPanelId = `project-${i}`;
+    panel.hidden = true;
+    panel.innerHTML = `
+      <div class="panel-preview ${project.theme}" aria-hidden="true"></div>
+      <p class="eyebrow">Project</p>
+      <h2>${project.title}</h2>
+      <p class="large-copy">${project.description}</p>
+      <div class="tag-row">${createTags(project.tags)}</div>
+      <div class="action-row">
+        <a class="button button-primary" href="${project.projectUrl}">view project</a>
+        <a class="button button-secondary" href="${project.sourceUrl}">source</a>
+      </div>
+    `;
+    panelsHost.appendChild(panel);
+    panels.push(panel);
+
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "about-tabs__tab";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", "false");
+    tab.setAttribute("aria-controls", panel.id);
+    tab.tabIndex = -1;
+    tab.dataset.projectTabIndex = String(i + 1);
+    tab.textContent = project.title.toLowerCase();
+    tabsHost.appendChild(tab);
+    tabs.push(tab);
+  });
+
+  let index = 0;
+
+  function setTab(nextIndex, focus = false) {
+    index = Math.min(Math.max(nextIndex, 0), tabs.length - 1);
+    render();
+    if (focus) tabs[index]?.focus({ preventScroll: true });
+  }
+
+  function render() {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+    });
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      setTab(i, true);
+    });
+  });
+
+  tabsHost.addEventListener("keydown", (e) => {
+    if (!tabsHost.contains(document.activeElement)) return;
+    let next = index;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault();
+      next = Math.min(index + 1, tabs.length - 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      e.preventDefault();
+      next = Math.max(index - 1, 0);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      next = 0;
+    } else if (e.key === "End") {
+      e.preventDefault();
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    setTab(next, true);
+  });
+
+  // In overview, clicking a project card jumps to that project's dedicated tab.
+  projectGrid?.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-project-index]");
+    if (!card) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const projectIndex = Number(card.dataset.projectIndex);
+    if (Number.isNaN(projectIndex)) return;
+    setTab(projectIndex + 1, true);
+  });
+
+  render();
+}
+
 function openProject(index) {
   const project = portfolioData.projects[index];
   if (!project) return;
@@ -234,6 +540,7 @@ function closeProject() {
 }
 
 renderProjects();
+initProjectsTabs();
 renderExperience();
 renderSkills();
 syncDockRunningState();
@@ -242,23 +549,145 @@ setInterval(updateMenuClock, 30_000);
 
 windowTriggers.forEach((trigger) => {
   trigger.addEventListener("click", () => {
-    setActiveWindow(trigger.dataset.windowTrigger);
+    setActiveWindow(trigger.dataset.windowTrigger, true, { restoreMinimized: true });
   });
 });
 
-windowCloseButtons.forEach((button) => {
-  button.addEventListener("click", (event) => {
+windowLayer?.addEventListener("click", (event) => {
+  const zoom = event.target.closest("[data-window-zoom]");
+  if (zoom?.dataset.windowZoom) {
     event.stopPropagation();
-    closeWindow(button.dataset.windowClose);
-  });
+    toggleMaximize(zoom.dataset.windowZoom);
+    return;
+  }
+
+  const minBtn = event.target.closest("[data-window-minimize]");
+  if (minBtn?.dataset.windowMinimize) {
+    event.stopPropagation();
+    toggleMinimize(minBtn.dataset.windowMinimize);
+    return;
+  }
+
+  const closeBtn = event.target.closest("[data-window-close]");
+  if (closeBtn?.dataset.windowClose) {
+    event.stopPropagation();
+    closeWindow(closeBtn.dataset.windowClose);
+  }
 });
+
+/**
+ * Keeps the title bar below the menu bar and within the viewport while dragging.
+ * Uses the full viewport for bounds (not .window-layer), so height/width aren't cut off by
+ * workspace padding or min-height quirks on the scroll container parent.
+ */
+function clampWindowLayerPosition(win, chromeEl, layerX, layerY) {
+  if (!windowLayer) {
+    return { left: `${layerX}px`, top: `${layerY}px` };
+  }
+
+  const layerRect = windowLayer.getBoundingClientRect();
+  const winRect = win.getBoundingClientRect();
+  const chromeRect = chromeEl.getBoundingClientRect();
+  const W = winRect.width;
+  const H = winRect.height;
+  const chromeH = chromeRect.height || 42;
+
+  let cx = layerRect.left + layerX;
+  let cy = layerRect.top + layerY;
+
+  const topBar = document.querySelector(".top-bar");
+  const menuBottom = topBar ? topBar.getBoundingClientRect().bottom : 0;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  const minCy = menuBottom + H / 2;
+  const maxCy = vh + H / 2 - chromeH;
+  if (maxCy >= minCy) {
+    cy = Math.min(Math.max(cy, minCy), maxCy);
+  } else {
+    cy = (minCy + maxCy) / 2;
+  }
+
+  const minCx = W / 2;
+  const maxCx = vw - W / 2;
+  if (maxCx >= minCx) {
+    cx = Math.min(Math.max(cx, minCx), maxCx);
+  } else {
+    cx = vw / 2;
+  }
+
+  return {
+    left: `${cx - layerRect.left}px`,
+    top: `${cy - layerRect.top}px`
+  };
+}
+
+function initWindowDragging() {
+  if (!windowLayer) return;
+
+  windowLayer.addEventListener("pointerdown", (e) => {
+    if (!isDesktopWindowChrome()) return;
+    if (e.button !== 0) return;
+
+    const chrome = e.target.closest("[data-window-chrome]");
+    if (!chrome) return;
+    if (e.target.closest(".traffic-light")) return;
+    if (e.target.closest("[data-window-tabs]")) return;
+
+    const win = chrome.closest(".desktop-window");
+    if (!win || win.classList.contains("closed") || win.classList.contains("minimized")) return;
+    if (win.classList.contains("is-maximized")) return;
+
+    e.preventDefault();
+
+    const id = win.dataset.window;
+    if (!id) return;
+
+    setActiveWindow(id, false);
+
+    const layerRect = windowLayer.getBoundingClientRect();
+    const startX = e.clientX;
+    const startY = e.clientY;
+
+    const rect = win.getBoundingClientRect();
+    const originCx = rect.left + rect.width / 2 - layerRect.left;
+    const originCy = rect.top + rect.height / 2 - layerRect.top;
+
+    win.style.left = `${originCx}px`;
+    win.style.top = `${originCy}px`;
+    win.style.transform = "translate(-50%, -50%)";
+
+    win.classList.add("window-dragging");
+    document.body.classList.add("window-drag-active");
+
+    function onMove(ev) {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      const next = clampWindowLayerPosition(win, chrome, originCx + dx, originCy + dy);
+      win.style.left = next.left;
+      win.style.top = next.top;
+    }
+
+    function onUp() {
+      win.classList.remove("window-dragging");
+      document.body.classList.remove("window-drag-active");
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+    }
+
+    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointerup", onUp);
+  });
+}
 
 windows.forEach((windowElement) => {
   windowElement.addEventListener("pointerdown", () => {
-    setActiveWindow(windowElement.dataset.window, false);
+    const restore = windowElement.classList.contains("minimized");
+    setActiveWindow(windowElement.dataset.window, false, { restoreMinimized: restore });
   });
   windowElement.addEventListener("focusin", () => {
-    setActiveWindow(windowElement.dataset.window, false);
+    const restore = windowElement.classList.contains("minimized");
+    setActiveWindow(windowElement.dataset.window, false, { restoreMinimized: restore });
   });
 });
 
@@ -551,4 +980,135 @@ function initStarfield() {
   resize();
 }
 
+function initAboutProseSteps() {
+  const aboutWin = document.querySelector('[data-window="about"]');
+  const tabsHost = aboutWin?.querySelector("[data-about-tabs]");
+  const root = aboutWin?.querySelector("[data-about-prose]");
+  const aboutDescriptor = aboutWin?.querySelector("[data-about-descriptor]");
+  if (!tabsHost || !root) return;
+
+  const panels = [...root.querySelectorAll("[data-about-panel]")];
+
+  if (panels.length === 0) return;
+
+  tabsHost.replaceChildren();
+
+  const lastIndex = panels.length - 1;
+  let index = 0;
+
+  const tabs = panels.map((panel, i) => {
+    const step = panel.querySelector(".about-prose__step");
+    const raw = step?.dataset?.aboutTabLabel?.trim() || `section ${i + 1}`;
+    const label = raw.toLowerCase();
+
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "about-tabs__tab";
+    tab.id = `about-tab-${i}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    tab.setAttribute("aria-controls", panel.id);
+    tab.tabIndex = i === 0 ? 0 : -1;
+    tab.dataset.aboutTabIndex = String(i);
+    tab.textContent = label;
+    tab.addEventListener("click", () => {
+      index = i;
+      render();
+      tab.focus({ preventScroll: true });
+    });
+    tabsHost.appendChild(tab);
+    return tab;
+  });
+
+  function clampIndex() {
+    if (index < 0) index = 0;
+    if (index > lastIndex) index = lastIndex;
+  }
+
+  function render() {
+    clampIndex();
+
+    panels.forEach((panel, i) => {
+      const on = i === index;
+      panel.classList.toggle("is-active", on);
+      panel.hidden = !on;
+    });
+
+    tabs.forEach((btn, i) => {
+      const on = i === index;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+
+    if (aboutDescriptor) {
+      const active = tabs[index]?.textContent?.trim() || `section ${index + 1}`;
+      aboutDescriptor.textContent = `about - ${active}`;
+    }
+
+  }
+
+  refreshAboutProseSteps = render;
+
+  tabsHost.setAttribute("aria-orientation", "horizontal");
+
+  tabsHost.addEventListener("keydown", e => {
+    if (!tabsHost.contains(document.activeElement)) return;
+    const key = e.key;
+    let next = index;
+
+    if (key === "ArrowRight" || key === "ArrowDown") {
+      e.preventDefault();
+      next = Math.min(index + 1, lastIndex);
+    } else if (key === "ArrowLeft" || key === "ArrowUp") {
+      e.preventDefault();
+      next = Math.max(index - 1, 0);
+    } else if (key === "Home") {
+      e.preventDefault();
+      next = 0;
+    } else if (key === "End") {
+      e.preventDefault();
+      next = lastIndex;
+    } else {
+      return;
+    }
+
+    if (next !== index) index = next;
+    render();
+    tabs[index]?.focus({ preventScroll: true });
+  });
+
+  render();
+}
+
+/**
+ * Maximised windows sit at `top: var(--menu-bar-height)`. Matching that variable to the
+ * rendered `.top-bar` removes the hairline strip when `(2.5rem)` does not equal the menu height.
+ */
+function initMenuBarHeightSync() {
+  const bar = document.querySelector(".top-bar");
+  if (!bar) return;
+
+  let rafId = null;
+  function apply() {
+    if (rafId != null) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      document.documentElement.style.setProperty("--menu-bar-height", `${bar.getBoundingClientRect().height}px`);
+    });
+  }
+
+  apply();
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(apply).observe(bar);
+  }
+  window.addEventListener("resize", apply);
+
+  document.fonts?.ready?.then(apply);
+}
+
+initMenuBarHeightSync();
+initDockMagnification();
+initAboutProseSteps();
+initWindowDragging();
 initStarfield();

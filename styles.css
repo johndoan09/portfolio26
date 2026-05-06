@@ -14,7 +14,33 @@
   --white: #ffffff;
   --shadow: 0 24px 70px rgba(7, 26, 44, 0.16);
   --shadow-soft: 0 12px 34px rgba(7, 26, 44, 0.1);
-  --radius: 18px;
+  --radius: 12px;
+  /* Menu bar offset; initMenuBarHeightSync() in script.js overwrites with actual .top-bar height (px) */
+  --menu-bar-height: 2.5rem;
+  /* Floating windows — dark glass, neutral chrome (closer to macOS) */
+  --window-surface: linear-gradient(162deg,
+      rgba(22, 26, 34, 0.94) 0%,
+      rgba(12, 14, 20, 0.91) 55%,
+      rgba(8, 10, 16, 0.93) 100%);
+  --window-border: rgba(255, 255, 255, 0.07);
+  --window-border-cool: rgba(255, 255, 255, 0.055);
+  --window-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.52),
+    0 0 1px rgba(0, 0, 0, 0.45);
+  --window-shadow-active:
+    0 32px 110px rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(90, 160, 255, 0.28),
+    0 0 28px rgba(70, 140, 255, 0.08);
+  --window-chrome-surface: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(6, 8, 12, 0.82) 100%);
+  --window-inner-text: rgba(226, 232, 240, 0.92);
+  --window-inner-soft: rgba(198, 207, 220, 0.9);
+  --window-inner-muted: rgba(148, 163, 184, 0.88);
+  --window-headline: #f1f5f9;
+  /* Matches .workspace-welcome — used across desktop windows */
+  --workspace-display-font: "Space Grotesk", Inter, system-ui, sans-serif;
+  --workspace-display-tracking: 0.06em;
 }
 
 * {
@@ -207,10 +233,10 @@ button {
 
 .workspace-welcome {
   color: rgba(255, 255, 255, 0.94);
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--workspace-display-font);
   font-size: clamp(1.05rem, 2.4vw, 1.4rem);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--workspace-display-tracking);
   margin: 0;
   max-width: 90vw;
   text-align: center;
@@ -257,21 +283,21 @@ button {
     0 1px 0 rgba(255, 255, 255, 0.08) inset,
     0 18px 50px rgba(0, 0, 0, 0.35);
   max-width: min(960px, 100%);
-  padding: 0.45rem 0.65rem;
+  padding: 0.45rem 0.95rem;
   pointer-events: auto;
 }
 
 .dock-icons {
   align-items: center;
   display: flex;
-  gap: 0.35rem;
+  gap: 0.65rem;
 }
 
 .dock-divider {
   align-self: stretch;
   background: rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  margin: 0 0.25rem;
+  margin: 0 0.4rem;
   width: 1px;
 }
 
@@ -286,11 +312,42 @@ button {
   gap: 0;
   justify-content: center;
   min-width: 46px;
-  padding: 0.1rem 0.2rem;
+  padding: 0.1rem 0.28rem;
   position: relative;
   text-align: center;
   text-decoration: none;
-  transition: transform 160ms ease;
+  transform-origin: 50% 100%;
+  transition: transform 150ms cubic-bezier(0.25, 0.82, 0.25, 1);
+  will-change: transform;
+}
+
+.dock-label {
+  background: rgba(15, 20, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  color: #f1f5f9;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  left: 50%;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  opacity: 0;
+  padding: 0.32rem 0.55rem;
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+  white-space: nowrap;
+  z-index: 50;
+}
+
+.dock-item:hover .dock-label,
+.dock-item:focus-visible .dock-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .dock-icon {
@@ -310,12 +367,8 @@ button {
   width: 46px;
 }
 
-.dock-item:hover {
-  transform: translateY(-5px) scale(1.04);
-}
-
-.dock-item:active {
-  transform: translateY(-2px) scale(1.02);
+.dock-item:active .dock-icon {
+  filter: brightness(0.92);
 }
 
 .dock-item.running .dock-icon::after {
@@ -343,123 +396,311 @@ button {
 }
 
 .desktop-window {
-  background: rgba(255, 250, 240, 0.94);
-  border: 1px solid rgba(216, 211, 196, 0.95);
+  -webkit-font-smoothing: antialiased;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  background: var(--window-surface);
+  border: 1px solid var(--window-border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--window-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--window-inner-text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   display: flex;
   flex-direction: column;
+  left: 50%;
   max-height: min(76vh, 760px);
   min-height: 360px;
   overflow: hidden;
   position: absolute;
-  transition: box-shadow 180ms ease, opacity 180ms ease, transform 180ms ease;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: box-shadow 180ms ease, opacity 180ms ease, transform 180ms ease, border-color 180ms ease;
   width: min(74vw, 980px);
 }
 
 .desktop-window.closed {
   opacity: 0;
   pointer-events: none;
-  transform: translateY(12px) scale(0.98);
+  visibility: hidden;
+  transform: translate(-50%, calc(-50% + 12px)) scale(0.98);
+}
+
+/* Hidden like closed, but not .closed — dock indicator stays lit */
+.desktop-window.minimized:not(.closed) {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.desktop-window:not(.active) {
+  border-color: rgba(255, 255, 255, 0.045);
 }
 
 .desktop-window.active {
-  box-shadow: 0 30px 90px rgba(7, 26, 44, 0.22);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--window-shadow-active), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* In-page overlay: below menu bar */
+.desktop-window.is-maximized {
+  border-radius: 0;
+  bottom: 0;
+  height: auto;
+  left: 0 !important;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  position: fixed;
+  right: 0;
+  top: var(--menu-bar-height) !important;
+  transform: none !important;
+  width: auto !important;
+  z-index: 44;
+}
+
+.desktop-window.window-dragging {
+  transition: box-shadow 180ms ease, opacity 180ms ease;
 }
 
 .window-about {
-  left: 12%;
-  top: 26rem;
   width: min(52vw, 620px);
 }
 
-.window-projects {
-  left: 18%;
-  top: 6rem;
-}
-
 .window-experience {
-  left: 28%;
-  top: 18rem;
   width: min(62vw, 820px);
 }
 
 .window-skills {
-  left: 16%;
-  top: 22rem;
   width: min(62vw, 820px);
 }
 
 .window-contact {
-  left: 34%;
-  top: 12rem;
   width: min(48vw, 620px);
 }
 
 .window-chrome {
   align-items: center;
-  background: rgba(255, 255, 255, 0.5);
-  border-bottom: 1px solid rgba(216, 211, 196, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: var(--window-chrome-surface);
+  border-bottom: 1px solid var(--window-border-cool);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   min-height: 42px;
   padding: 0 0.9rem;
 }
 
-.window-close {
-  align-items: center;
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(216, 211, 196, 0.82);
-  border-radius: 50%;
-  color: var(--muted);
-  cursor: pointer;
-  display: inline-flex;
-  font-size: 1rem;
-  font-weight: 800;
-  height: 26px;
-  justify-content: center;
-  line-height: 1;
-  width: 26px;
+.window-chrome[data-window-chrome] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
-.window-close:hover {
-  color: var(--navy);
-  border-color: rgba(179, 163, 105, 0.84);
+/* About: biography tabs live in the title bar with the traffic lights */
+.window-chrome--about-tabs {
+  column-gap: 0.65rem;
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
-.window-chrome p {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 800;
+.window-chrome__about-tabs {
+  align-items: flex-end;
+  align-self: stretch;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.window-chrome--about-tabs .about-tabs {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
   margin: 0;
+  margin-bottom: -1px;
+  overflow-x: auto;
+  padding: 0;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-width: thin;
+  width: 100%;
+}
+
+.window-chrome--about-tabs .about-tabs__tab {
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-color: transparent;
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: rgba(198, 207, 220, 0.78);
+  cursor: pointer;
+  flex: 0 1 auto;
+  font-family: var(--workspace-display-font);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: var(--workspace-display-tracking);
+  line-height: 1.25;
+  max-width: min(7.75rem, 30vw);
+  min-height: 1.72rem;
+  overflow: hidden;
+  padding: 0.3rem 0.62rem 0.34rem;
+  text-overflow: ellipsis;
+  text-transform: lowercase;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  white-space: nowrap;
+}
+
+.window-chrome--about-tabs .about-tabs__tab:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.082);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(232, 236, 244, 0.9);
+}
+
+.window-chrome--about-tabs .about-tabs__tab:focus-visible {
+  outline: 2px solid rgba(124, 180, 255, 0.68);
+  outline-offset: 1px;
+}
+
+.window-chrome--about-tabs .about-tabs__tab.is-active {
+  background: linear-gradient(180deg, rgba(34, 38, 48, 0.98) 0%, rgba(18, 22, 30, 0.98) 100%);
+  border-color: rgba(255, 255, 255, 0.16) rgba(255, 255, 255, 0.12) transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 -1px 0 rgba(124, 180, 255, 0.28);
+  color: rgba(255, 255, 255, 0.93);
+  font-weight: 600;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+.about-prose {
+  margin-top: 1.1rem;
+  max-width: 62ch;
+}
+
+.window-about .window-content.about-layout {
+  --about-inset-x: clamp(1.1rem, 3vw, 1.7rem);
+}
+
+.about-prose.about-prose--tabs {
+  margin-top: 0;
+  max-width: none;
+}
+
+.about-intro {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 1rem;
+  max-width: 62ch;
+}
+
+.about-tab-panels {
+  background: linear-gradient(180deg, rgba(16, 18, 26, 0.99) 0%, rgba(10, 12, 18, 0.5) 100%);
+  border: none;
+  border-radius: 12px;
+  display: grid;
+  margin-top: 1.1rem;
+  padding: 0.95rem var(--about-inset-x) 1.05rem;
+}
+
+.projects-tab-panels {
+  margin-top: 1rem;
+}
+
+.projects-tab-panel[hidden] {
+  display: none;
+}
+
+
+.window-title {
+  align-self: center;
+  color: rgba(255, 255, 255, 0.93);
+  font-family: var(--workspace-display-font);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  justify-self: center;
+  letter-spacing: var(--workspace-display-tracking);
+  line-height: 1.25;
+  margin: 0;
+  max-width: 100%;
+  pointer-events: none;
   text-align: center;
+  text-transform: lowercase;
+}
+
+.desktop-window:not(.active) .window-title {
+  color: rgba(198, 204, 214, 0.58);
 }
 
 .traffic-lights {
+  align-items: center;
   display: inline-flex;
-  gap: 0.38rem;
+  flex-shrink: 0;
+  gap: 0.5rem;
 }
 
-.traffic-lights span {
-  background: var(--border);
+.desktop-window:not(.active) .traffic-lights {
+  filter: saturate(0.74) brightness(0.93);
+  opacity: 0.88;
+}
+
+.desktop-window:not(.active) .window-chrome:hover .traffic-lights {
+  filter: none;
+  opacity: 1;
+}
+
+.traffic-light {
+  appearance: none;
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
   height: 10px;
+  padding: 0;
+  transition:
+    filter 140ms ease,
+    transform 140ms ease,
+    box-shadow 140ms ease;
   width: 10px;
 }
 
-.traffic-lights span:nth-child(1) {
-  background: #d9827d;
+.traffic-light:hover {
+  filter: brightness(1.06);
 }
 
-.traffic-lights span:nth-child(2) {
-  background: var(--gold);
+.traffic-light:active {
+  transform: scale(0.92);
 }
 
-.traffic-lights span:nth-child(3) {
-  background: #86b59b;
+.traffic-close {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.42), transparent 52%), #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+.traffic-minimize {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.38), transparent 52%), #febc2e;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+.traffic-zoom {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.32), transparent 52%), #28c840;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+body.window-drag-active {
+  cursor: grabbing !important;
 }
 
 .window-content {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: clamp(1.1rem, 3vw, 1.7rem);
 }
@@ -467,6 +708,132 @@ button {
 .window-content h2 {
   font-size: clamp(2rem, 4vw, 3.4rem);
   margin: 0;
+}
+
+/* Dark glass window interiors */
+.desktop-window .window-content {
+  color: var(--window-inner-text);
+}
+
+.desktop-window .window-content h2 {
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--workspace-display-font);
+  font-weight: 500;
+  letter-spacing: var(--workspace-display-tracking);
+  line-height: 1.05;
+  text-transform: lowercase;
+}
+
+.window-about #about-title {
+  text-transform: none;
+}
+
+.desktop-window .window-content .eyebrow {
+  font-family: var(--workspace-display-font);
+  font-weight: 600;
+  letter-spacing: var(--workspace-display-tracking);
+  text-transform: lowercase;
+}
+
+.desktop-window .window-content .subtitle {
+  font-family: var(--workspace-display-font);
+  font-weight: 500;
+  letter-spacing: var(--workspace-display-tracking);
+  text-transform: lowercase;
+}
+
+.desktop-window .section-heading p {
+  color: var(--window-inner-muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.desktop-window .large-copy {
+  color: var(--window-inner-muted);
+}
+
+.desktop-window .project-body p,
+.desktop-window .timeline-item p {
+  color: var(--window-inner-muted);
+}
+
+.desktop-window .project-body h3,
+.desktop-window .skill-cluster h3,
+.desktop-window .timeline-item h3 {
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--workspace-display-font);
+  font-weight: 500;
+  letter-spacing: calc(var(--workspace-display-tracking) * 0.75);
+  line-height: 1.18;
+  text-transform: lowercase;
+}
+
+.desktop-window .timeline-meta {
+  color: var(--window-inner-muted);
+}
+
+.desktop-window .timeline-item time {
+  font-family: var(--workspace-display-font);
+  font-weight: 600;
+  letter-spacing: var(--workspace-display-tracking);
+  text-transform: lowercase;
+}
+
+.desktop-window .window-content .button {
+  font-family: var(--workspace-display-font);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: lowercase;
+}
+
+.desktop-window .contact-cards span {
+  color: var(--window-inner-muted);
+  font-family: var(--workspace-display-font);
+  font-weight: 600;
+  letter-spacing: var(--workspace-display-tracking);
+  text-transform: lowercase;
+}
+
+.desktop-window .project-card,
+.desktop-window .skill-cluster,
+.desktop-window .contact-cards a {
+  background: rgba(5, 8, 14, 0.48);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.desktop-window .project-card:hover,
+.desktop-window .project-card:focus-visible {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+
+.desktop-window .tag {
+  background: rgba(191, 220, 229, 0.08);
+  border-color: rgba(191, 220, 229, 0.2);
+  color: #d4e8ef;
+}
+
+.desktop-window .button-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(191, 220, 229, 0.2);
+  color: #e8eef4;
+}
+
+.desktop-window .button-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.desktop-window .contact-cards strong {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.desktop-window .window-content code {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 5px;
+  color: #b8d4e0;
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
 }
 
 .section-heading {
@@ -488,6 +855,41 @@ button {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 800;
   margin: 0.8rem 0 0;
+}
+
+.about-tab-panel:focus-visible {
+  outline: none;
+}
+
+.about-tab-panel[hidden] {
+  display: block;
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.about-tab-panel {
+  grid-area: 1 / 1;
+}
+
+.about-prose__step {
+  color: var(--window-inner-muted);
+  font-size: 1.04rem;
+  line-height: 1.62;
+  margin: 0.75rem 0 0;
+}
+
+.about-prose__step:first-child {
+  margin-top: 0;
+}
+
+.about-layout__main {
+  min-width: 0;
+}
+
+.window-about.is-maximized .about-layout__main {
+  max-width: min(72ch, 100%);
 }
 
 .large-copy {
@@ -747,7 +1149,7 @@ button {
 .project-card:focus-visible,
 .button:focus-visible,
 .contact-cards a:focus-visible,
-.window-close:focus-visible,
+.traffic-light:focus-visible,
 .panel-close:focus-visible {
   outline: 3px solid rgba(179, 163, 105, 0.72);
   outline-offset: 3px;
@@ -808,6 +1210,18 @@ button {
     min-width: 58px;
   }
 
+  /* Below the icon: .dock-bar overflow-x would clip labels that extend upward */
+  .dock-label {
+    bottom: auto;
+    top: calc(100% + 10px);
+    transform: translateX(-50%) translateY(-4px);
+  }
+
+  .dock-item:hover .dock-label,
+  .dock-item:focus-visible .dock-label {
+    transform: translateX(-50%) translateY(0);
+  }
+
   .window-layer {
     display: grid;
     gap: 1rem;
@@ -831,6 +1245,31 @@ button {
 
   .desktop-window.closed {
     display: none;
+  }
+
+  .desktop-window.minimized:not(.closed) {
+    display: none;
+  }
+
+  .desktop-window.is-maximized {
+    border-radius: 0;
+    bottom: 0;
+    flex: unset;
+    inset: unset;
+    left: 0 !important;
+    max-height: none;
+    min-height: 0;
+    position: fixed;
+    right: 0;
+    top: var(--menu-bar-height) !important;
+    transform: none !important;
+    width: auto !important;
+    z-index: 44;
+  }
+
+  .window-chrome[data-window-chrome] {
+    cursor: default;
+    touch-action: manipulation;
   }
 
   .project-grid,

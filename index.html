@@ -1,211 +1,312 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="John Doan portfolio - CS at Georgia Tech building full-stack tools and thoughtful software systems."
-    />
-    <title>John Doan | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#workspace">Skip to workspace</a>
-    <canvas class="stars-canvas" data-stars-canvas aria-hidden="true"></canvas>
 
-    <header class="top-bar" aria-label="Menu bar">
-      <div class="menu-mac">
-        <span class="apple-mark" aria-hidden="true"></span>
-        <strong class="app-name">John Doan</strong>
-        <nav class="menu-menus" aria-label="Application menus">
-          <span>Portfolio</span>
-          <span>View</span>
-          <span>Window</span>
-          <span>Contact</span>
-        </nav>
-      </div>
-      <div class="menu-status" aria-live="polite">
-        <span class="status-chip">CS @ Georgia Tech</span>
-        <span class="status-dot" aria-hidden="true"></span>
-        <time class="menu-clock" data-menu-clock>—</time>
-      </div>
-    </header>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="John Doan portfolio - CS at Georgia Tech building full-stack tools and thoughtful software systems." />
+  <title>John Doan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 
-    <main id="workspace" class="workspace" aria-label="John Doan portfolio workspace">
-      <div class="workspace-hero">
-        <p class="workspace-welcome">Welcome to my portfolio</p>
-      </div>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <canvas class="stars-canvas" data-stars-canvas aria-hidden="true"></canvas>
 
-      <aside class="dock-bar" aria-label="Dock">
-        <div class="dock-shell">
-          <div class="dock-icons">
-            <button class="dock-item" type="button" data-window-trigger="about" aria-label="Open About window">
-              <span class="dock-icon" aria-hidden="true">AB</span>
-              <span class="dock-label sr-only">About</span>
-            </button>
-            <button class="dock-item" type="button" data-window-trigger="projects" aria-label="Open Projects window">
-              <span class="dock-icon" aria-hidden="true">PR</span>
-              <span class="dock-label sr-only">Projects</span>
-            </button>
-            <button class="dock-item" type="button" data-window-trigger="experience" aria-label="Open Experience window">
-              <span class="dock-icon" aria-hidden="true">EX</span>
-              <span class="dock-label sr-only">Experience</span>
-            </button>
-            <button class="dock-item" type="button" data-window-trigger="skills" aria-label="Open Skills window">
-              <span class="dock-icon" aria-hidden="true">SK</span>
-              <span class="dock-label sr-only">Skills</span>
-            </button>
-            <button class="dock-item" type="button" data-window-trigger="contact" aria-label="Open Contact window">
-              <span class="dock-icon" aria-hidden="true">CO</span>
-              <span class="dock-label sr-only">Contact</span>
-            </button>
-            <span class="dock-divider" aria-hidden="true"></span>
-            <a class="dock-item" href="resume.pdf" aria-label="Open resume PDF">
-              <span class="dock-icon" aria-hidden="true">CV</span>
-              <span class="dock-label sr-only">Resume</span>
-            </a>
-            <a class="dock-item" href="https://github.com/johndoan" aria-label="Open GitHub profile">
-              <span class="dock-icon" aria-hidden="true">GH</span>
-              <span class="dock-label sr-only">GitHub</span>
-            </a>
-            <a class="dock-item" href="https://www.linkedin.com/in/johndoan/" aria-label="Open LinkedIn profile">
-              <span class="dock-icon" aria-hidden="true">IN</span>
-              <span class="dock-label sr-only">LinkedIn</span>
-            </a>
-            <a class="dock-item" href="mailto:john.doan@gatech.edu" aria-label="Email John Doan">
-              <span class="dock-icon" aria-hidden="true">@</span>
-              <span class="dock-label sr-only">Email</span>
-            </a>
-          </div>
+  <header class="top-bar" aria-label="Menu bar">
+    <div class="menu-mac">
+      <span class="apple-mark" aria-hidden="true"></span>
+      <strong class="app-name">John Doan</strong>
+      <nav class="menu-menus" aria-label="Application menus">
+        <span>Portfolio</span>
+        <span>View</span>
+        <span>Window</span>
+        <span>Contact</span>
+      </nav>
+    </div>
+    <div class="menu-status" aria-live="polite">
+      <span class="status-chip">CS @ Georgia Tech</span>
+      <span class="status-dot" aria-hidden="true"></span>
+      <time class="menu-clock" data-menu-clock>—</time>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace" aria-label="John Doan portfolio workspace">
+    <div class="workspace-hero">
+      <p class="workspace-welcome">Welcome to my portfolio</p>
+    </div>
+
+    <aside class="dock-bar" aria-label="Dock">
+      <div class="dock-shell">
+        <div class="dock-icons">
+          <button class="dock-item" type="button" data-window-trigger="about" aria-label="Open About window">
+            <span class="dock-icon" aria-hidden="true">AB</span>
+            <span class="dock-label" aria-hidden="true">About Me</span>
+          </button>
+          <button class="dock-item" type="button" data-window-trigger="projects" aria-label="Open Projects window">
+            <span class="dock-icon" aria-hidden="true">PR</span>
+            <span class="dock-label" aria-hidden="true">Projects</span>
+          </button>
+          <button class="dock-item" type="button" data-window-trigger="experience" aria-label="Open Experience window">
+            <span class="dock-icon" aria-hidden="true">EX</span>
+            <span class="dock-label" aria-hidden="true">Experience</span>
+          </button>
+          <button class="dock-item" type="button" data-window-trigger="skills" aria-label="Open Skills window">
+            <span class="dock-icon" aria-hidden="true">SK</span>
+            <span class="dock-label" aria-hidden="true">Skills</span>
+          </button>
+          <button class="dock-item" type="button" data-window-trigger="contact" aria-label="Open Contact window">
+            <span class="dock-icon" aria-hidden="true">CO</span>
+            <span class="dock-label" aria-hidden="true">Contact</span>
+          </button>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <a class="dock-item" href="resume.pdf" aria-label="Open resume PDF">
+            <span class="dock-icon" aria-hidden="true">CV</span>
+            <span class="dock-label" aria-hidden="true">Resume</span>
+          </a>
+          <a class="dock-item" href="https://github.com/johndoan" aria-label="Open GitHub profile">
+            <span class="dock-icon" aria-hidden="true">GH</span>
+            <span class="dock-label" aria-hidden="true">GitHub</span>
+          </a>
+          <a class="dock-item" href="https://www.linkedin.com/in/johndoan/" aria-label="Open LinkedIn profile">
+            <span class="dock-icon" aria-hidden="true">IN</span>
+            <span class="dock-label" aria-hidden="true">LinkedIn</span>
+          </a>
+          <a class="dock-item" href="mailto:john.doan@gatech.edu" aria-label="Email John Doan">
+            <span class="dock-icon" aria-hidden="true">@</span>
+            <span class="dock-label" aria-hidden="true">Email</span>
+          </a>
         </div>
-      </aside>
-
-      <div class="window-layer">
-        <section class="desktop-window window-about closed" data-window="about" aria-labelledby="about-title" tabindex="-1">
-          <div class="window-chrome">
-            <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>About</p>
-            <button class="window-close" type="button" data-window-close="about" aria-label="Close About window">×</button>
-          </div>
-          <div class="window-content about-layout">
-            <p class="eyebrow">About</p>
-            <h2 id="about-title">John Doan</h2>
-            <p class="subtitle">CS @ Georgia Tech</p>
-            <p class="large-copy">I build full-stack tools and thoughtful software systems for real users.</p>
-            <div class="action-row" aria-label="About links">
-              <a class="button button-primary" href="resume.pdf">Resume</a>
-              <a class="button button-secondary" href="https://github.com/johndoan">GitHub</a>
-              <a class="button button-secondary" href="https://www.linkedin.com/in/johndoan/">LinkedIn</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="desktop-window window-projects closed" data-window="projects" aria-labelledby="projects-title" tabindex="-1">
-          <div class="window-chrome">
-            <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>Featured Projects</p>
-            <button class="window-close" type="button" data-window-close="projects" aria-label="Close Projects window">×</button>
-          </div>
-          <div class="window-content">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">Featured Projects</p>
-                <h2 id="projects-title">Selected Work</h2>
-              </div>
-              <p>Professional project cards generated from one editable data object in <code>script.js</code>.</p>
-            </div>
-            <div class="project-grid" data-project-grid></div>
-          </div>
-        </section>
-
-        <section
-          class="desktop-window window-experience closed"
-          data-window="experience"
-          aria-labelledby="experience-title"
-          tabindex="-1"
-        >
-          <div class="window-chrome">
-            <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>Experience</p>
-            <button class="window-close" type="button" data-window-close="experience" aria-label="Close Experience window">×</button>
-          </div>
-          <div class="window-content">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">Experience</p>
-                <h2 id="experience-title">Timeline</h2>
-              </div>
-              <p>Coursework, leadership, project development, and technical involvement.</p>
-            </div>
-            <div class="timeline" data-experience-list></div>
-          </div>
-        </section>
-
-        <section class="desktop-window window-skills closed" data-window="skills" aria-labelledby="skills-title" tabindex="-1">
-          <div class="window-chrome">
-            <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>Skills</p>
-            <button class="window-close" type="button" data-window-close="skills" aria-label="Close Skills window">×</button>
-          </div>
-          <div class="window-content">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">Skills</p>
-                <h2 id="skills-title">Technical Toolkit</h2>
-              </div>
-              <p>Grouped clusters for fast recruiter scanning. No skill bars, just clear chips.</p>
-            </div>
-            <div class="skills-grid" data-skills-grid></div>
-          </div>
-        </section>
-
-        <section class="desktop-window window-contact closed" data-window="contact" aria-labelledby="contact-title" tabindex="-1">
-          <div class="window-chrome">
-            <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p>Contact</p>
-            <button class="window-close" type="button" data-window-close="contact" aria-label="Close Contact window">×</button>
-          </div>
-          <div class="window-content contact-layout">
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Let's build something useful.</h2>
-            <p>
-              I am interested in full-stack engineering, product-focused tools, systems coursework, and software that
-              makes complex work easier to understand.
-            </p>
-            <div class="contact-cards">
-              <a href="mailto:john.doan@gatech.edu"><span>Email</span><strong>john.doan@gatech.edu</strong></a>
-              <a href="https://github.com/johndoan"><span>GitHub</span><strong>github.com/johndoan</strong></a>
-              <a href="https://www.linkedin.com/in/johndoan/"><span>LinkedIn</span><strong>linkedin.com/in/johndoan</strong></a>
-            </div>
-            <a class="button button-primary" href="resume.pdf">Open Resume</a>
-          </div>
-        </section>
       </div>
-    </main>
-
-    <aside class="project-panel" data-project-panel aria-hidden="true" aria-labelledby="panel-title">
-      <button class="panel-backdrop" type="button" data-panel-close aria-label="Close project details"></button>
-      <article class="panel-card" role="dialog" aria-modal="true">
-        <button class="panel-close" type="button" data-panel-close>Close</button>
-        <div class="panel-preview" data-panel-preview></div>
-        <p class="eyebrow">Project</p>
-        <h2 id="panel-title" data-panel-title></h2>
-        <p data-panel-description></p>
-        <div class="tag-row" data-panel-tags></div>
-        <div class="action-row">
-          <a class="button button-primary" data-panel-project href="#">View Project</a>
-          <a class="button button-secondary" data-panel-source href="#">Source</a>
-        </div>
-      </article>
     </aside>
 
-    <script src="script.js"></script>
-  </body>
+    <div class="window-layer">
+      <section class="desktop-window window-about closed" data-window="about" aria-labelledby="about-title"
+        tabindex="-1">
+        <header class="window-chrome window-chrome--about-tabs" data-window-chrome>
+          <div class="traffic-lights" role="group" aria-label="Window controls">
+            <button type="button" class="traffic-light traffic-close" data-window-close="about"
+              aria-label="Close About window"></button>
+            <button type="button" class="traffic-light traffic-minimize" data-window-minimize="about"
+              aria-label="Minimize About window"></button>
+            <button type="button" class="traffic-light traffic-zoom" data-window-zoom="about"
+              aria-label="Expand About window to cover workspace"></button>
+          </div>
+          <div class="window-chrome__about-tabs">
+            <div class="about-tabs" role="tablist" aria-label="Biography sections" data-about-tabs data-window-tabs></div>
+          </div>
+        </header>
+        <div class="window-content about-layout">
+          <div class="about-layout__main">
+            <div class="about-prose about-prose--tabs" data-about-prose>
+              <div class="about-intro">
+                <p class="eyebrow" data-about-descriptor>about - background</p>
+                <h2 id="about-title">John Doan</h2>
+                <p class="subtitle">CS @ Georgia Tech</p>
+              </div>
+              <div class="about-tab-panels" data-about-panels>
+                <div
+                  class="about-tab-panel is-active"
+                  role="tabpanel"
+                  id="about-tabpanel-0"
+                  data-about-panel
+                  aria-labelledby="about-tab-0"
+                >
+                  <p class="about-prose__step" data-about-tab-label="background">
+                    Hello, my name is John Doan. I was born and raised in Lilburn, Georgia. My professional experience
+                    spans various roles, including software engineering intern at Travelers Insurance & IBM.
+                  </p>
+                </div>
+                <div
+                  class="about-tab-panel"
+                  role="tabpanel"
+                  id="about-tabpanel-1"
+                  data-about-panel
+                  hidden
+                  aria-labelledby="about-tab-1"
+                >
+                  <p class="about-prose__step" data-about-tab-label="interests">
+                    In my free time, I enjoy watching movies and shows, exploring cafes, and trying new foods. I'm a
+                    passionate supporter of Atlanta sports teams, especially the Atlanta Falcons and Hawks.
+                  </p>
+                </div>
+                <div
+                  class="about-tab-panel"
+                  role="tabpanel"
+                  id="about-tabpanel-2"
+                  data-about-panel
+                  hidden
+                  aria-labelledby="about-tab-2"
+                >
+                  <p class="about-prose__step" data-about-tab-label="volunteering">
+                    Additionally, I dedicate time to volunteering at my church, where I lead data collection and
+                    organization efforts to support fundraising for charitable causes.
+                  </p>
+                </div>
+                <div
+                  class="about-tab-panel"
+                  role="tabpanel"
+                  id="about-tabpanel-3"
+                  data-about-panel
+                  hidden
+                  aria-labelledby="about-tab-3"
+                >
+                  <p class="about-prose__step" data-about-tab-label="goals">
+                    I am committed to leveraging technology to enhance human life. By working on projects that develop my
+                    problem-solving and programming skills, I aim to create innovative solutions that address real-world
+                    challenges and improve people's everyday experiences.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="desktop-window window-projects closed" data-window="projects" aria-labelledby="projects-title"
+        tabindex="-1">
+        <header class="window-chrome window-chrome--about-tabs" data-window-chrome>
+          <div class="traffic-lights" role="group" aria-label="Window controls">
+            <button type="button" class="traffic-light traffic-close" data-window-close="projects"
+              aria-label="Close Projects window"></button>
+            <button type="button" class="traffic-light traffic-minimize" data-window-minimize="projects"
+              aria-label="Minimize Projects window"></button>
+            <button type="button" class="traffic-light traffic-zoom" data-window-zoom="projects"
+              aria-label="Expand Projects window to cover workspace"></button>
+          </div>
+          <div class="window-chrome__about-tabs">
+            <div class="about-tabs" role="tablist" aria-label="Project sections" data-project-tabs data-window-tabs></div>
+          </div>
+        </header>
+        <div class="window-content projects-layout" data-projects-tabs-root>
+          <div class="projects-tab-panels" data-project-panels>
+            <section class="projects-tab-panel" role="tabpanel" id="projects-tabpanel-overview" data-project-panel-id="overview">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Featured Projects</p>
+                  <h2 id="projects-title">Selected Work</h2>
+                </div>
+                <p>Professional project cards generated from one editable data object in <code>script.js</code>.</p>
+              </div>
+              <div class="project-grid" data-project-grid></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="desktop-window window-experience closed" data-window="experience"
+        aria-labelledby="experience-title" tabindex="-1">
+        <header class="window-chrome window-chrome--about-tabs" data-window-chrome>
+          <div class="traffic-lights" role="group" aria-label="Window controls">
+            <button type="button" class="traffic-light traffic-close" data-window-close="experience"
+              aria-label="Close Experience window"></button>
+            <button type="button" class="traffic-light traffic-minimize" data-window-minimize="experience"
+              aria-label="Minimize Experience window"></button>
+            <button type="button" class="traffic-light traffic-zoom" data-window-zoom="experience"
+              aria-label="Expand Experience window to cover workspace"></button>
+          </div>
+          <div class="window-chrome__about-tabs">
+            <div class="about-tabs" role="tablist" aria-label="Experience sections" data-window-tabs>
+              <button type="button" class="about-tabs__tab is-active" role="tab" aria-selected="true" tabindex="0">overview</button>
+            </div>
+          </div>
+        </header>
+        <div class="window-content">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Experience</p>
+              <h2 id="experience-title">Timeline</h2>
+            </div>
+            <p>Coursework, leadership, project development, and technical involvement.</p>
+          </div>
+          <div class="timeline" data-experience-list></div>
+        </div>
+      </section>
+
+      <section class="desktop-window window-skills closed" data-window="skills" aria-labelledby="skills-title"
+        tabindex="-1">
+        <header class="window-chrome window-chrome--about-tabs" data-window-chrome>
+          <div class="traffic-lights" role="group" aria-label="Window controls">
+            <button type="button" class="traffic-light traffic-close" data-window-close="skills"
+              aria-label="Close Skills window"></button>
+            <button type="button" class="traffic-light traffic-minimize" data-window-minimize="skills"
+              aria-label="Minimize Skills window"></button>
+            <button type="button" class="traffic-light traffic-zoom" data-window-zoom="skills"
+              aria-label="Expand Skills window to cover workspace"></button>
+          </div>
+          <div class="window-chrome__about-tabs">
+            <div class="about-tabs" role="tablist" aria-label="Skills sections" data-window-tabs>
+              <button type="button" class="about-tabs__tab is-active" role="tab" aria-selected="true" tabindex="0">overview</button>
+            </div>
+          </div>
+        </header>
+        <div class="window-content">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Skills</p>
+              <h2 id="skills-title">Technical Toolkit</h2>
+            </div>
+            <p>Grouped clusters for fast recruiter scanning. No skill bars, just clear chips.</p>
+          </div>
+          <div class="skills-grid" data-skills-grid></div>
+        </div>
+      </section>
+
+      <section class="desktop-window window-contact closed" data-window="contact" aria-labelledby="contact-title"
+        tabindex="-1">
+        <header class="window-chrome window-chrome--about-tabs" data-window-chrome>
+          <div class="traffic-lights" role="group" aria-label="Window controls">
+            <button type="button" class="traffic-light traffic-close" data-window-close="contact"
+              aria-label="Close Contact window"></button>
+            <button type="button" class="traffic-light traffic-minimize" data-window-minimize="contact"
+              aria-label="Minimize Contact window"></button>
+            <button type="button" class="traffic-light traffic-zoom" data-window-zoom="contact"
+              aria-label="Expand Contact window to cover workspace"></button>
+          </div>
+          <div class="window-chrome__about-tabs">
+            <div class="about-tabs" role="tablist" aria-label="Contact sections" data-window-tabs>
+              <button type="button" class="about-tabs__tab is-active" role="tab" aria-selected="true" tabindex="0">overview</button>
+            </div>
+          </div>
+        </header>
+        <div class="window-content contact-layout">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let's build something useful.</h2>
+          <p>
+            I am interested in full-stack engineering, product-focused tools, systems coursework, and software that
+            makes complex work easier to understand.
+          </p>
+          <div class="contact-cards">
+            <a href="mailto:john.doan@gatech.edu"><span>Email</span><strong>john.doan@gatech.edu</strong></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="project-panel" data-project-panel aria-hidden="true" aria-labelledby="panel-title">
+    <button class="panel-backdrop" type="button" data-panel-close aria-label="Close project details"></button>
+    <article class="panel-card" role="dialog" aria-modal="true">
+      <button class="panel-close" type="button" data-panel-close>Close</button>
+      <div class="panel-preview" data-panel-preview></div>
+      <p class="eyebrow">Project</p>
+      <h2 id="panel-title" data-panel-title></h2>
+      <p data-panel-description></p>
+      <div class="tag-row" data-panel-tags></div>
+      <div class="action-row">
+        <a class="button button-primary" data-panel-project href="#">View Project</a>
+        <a class="button button-secondary" data-panel-source href="#">Source</a>
+      </div>
+    </article>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+
 </html>
