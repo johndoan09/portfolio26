@@ -1,34 +1,68 @@
 const portfolioData = {
   projects: [
     {
+      title: "echoAI",
+      summary: "An offline Android accessibility assistant for deaf and hard-of-hearing users that classifies urgent sounds and localizes their direction in real time.",
+      description:
+        "echoAI is a mobile accessibility app that helps deaf and hard-of-hearing users understand urgent environmental sounds and where they are coming from. It listens offline, identifies important sounds, estimates direction, and provides clear visual and haptic alerts. The app is designed to be privacy-friendly, practical for daily use, and fast enough to run smoothly on-device.",
+      tags: ["Android", "Python", "Machine Learning", "Audio Processing", "Accessibility"],
+      details: {
+        overview:
+          "echoAI helps deaf and hard-of-hearing users detect, localize, and prioritize urgent environmental sounds in real time, fully on-device.",
+        features: [
+          "Real-time sound identification and directional localization.",
+          "Urgency-ranked alerts with visual and haptic feedback.",
+          "Offline-first operation with privacy-preserving on-device inference.",
+          "Configurable profiles and alert sensitivity for different contexts."
+        ],
+        challenges: [
+          "Reliable localization with constrained phone microphone geometry.",
+          "Balancing latency, battery usage, and always-on responsiveness.",
+          "Handling overlapping and noisy sound environments consistently.",
+          "Designing intuitive directional feedback that is quick to interpret."
+        ],
+        learnings: [
+          "Improved practical Android ML integration and optimization.",
+          "Strengthened system design for real-time audio pipelines.",
+          "Deepened understanding of accessibility-first product decisions.",
+          "Learned to tune signal processing tradeoffs for mobile hardware."
+        ]
+      },
+      projectUrl: "https://devpost.com/software/echoai-t7ol0v?_gl=1*11gkmj5*_gcl_au*MTgzMjcxODY3NC4xNzc2ODkwMjAx*_ga*NDE4MTU1ODMwLjE3NzY4OTAyMDE.*_ga_0YHJK3Y10M*czE3Nzc5NDI1NTMkbzEyJGcxJHQxNzc3OTQyNjE0JGo2MCRsMCRoMA..",
+      sourceUrl: "https://github.com/johndoan09/EchoAI",
+      theme: "echoai"
+    },
+    {
       title: "Spooky Scary Scram",
       summary: "An interactive suspense game where players guide a mouse to cheese before a cat reaches milk.",
       description:
         "This project is an interactive and thrilling adventure game that immerses players in a suspenseful chase between a mouse and cat. In this game, players step into the shoes of the clever mouse, as he embarks on a mission to reach his beloved cheese before the mischievous cat can get to his milk. Through utilizing JavaScript, HTML, and CSS, the game combines strategy, quick thinking, and an element of surprise to deliver an exciting and immersive experience.",
       tags: ["JavaScript", "HTML/CSS", "Game Logic", "UI/UX"],
-      projectUrl: "#",
+      details: {
+        overview:
+          "Spooky Scary Scram is a browser-based mouse-versus-cat adventure focused on fast decisions, stage progression, and replayable suspense.",
+        features: [
+          "Interactive multi-stage gameplay with win/lose progression states.",
+          "Door-picking and hide-and-seek mechanics that drive suspense.",
+          "Responsive game interface with lightweight controls and transitions.",
+          "Rules and stage prompts to keep gameplay clear and accessible."
+        ],
+        challenges: [
+          "Balancing randomness and fairness so rounds feel exciting but not frustrating.",
+          "Managing game state transitions cleanly across many stage outcomes.",
+          "Keeping interactions smooth while frequently updating DOM elements.",
+          "Designing visuals and feedback that communicate urgency quickly."
+        ],
+        learnings: [
+          "Improved event-driven JavaScript architecture for interactive games.",
+          "Stronger UI/UX instincts for pacing, feedback, and player clarity.",
+          "Learned to modularize game logic for easier debugging and iteration.",
+          "Gained experience optimizing browser performance in real-time gameplay."
+        ]
+      },
+      projectUrl: "https://scaryscram.netlify.app/",
       sourceUrl: "#",
-      theme: "planner"
-    },
-    {
-      title: "Simple Airline Management System",
-      summary: "Normalized relational database for boarding, scheduling, and flight operations workflows.",
-      description:
-        "Designed and optimized a 10+ table normalized relational schema containing 5,000+ records using ERD modeling, normalization, and integrity constraints. Authored 15+ MySQL procedures and queries with joins, subqueries, and DDL/DML to automate airline operations and reduce manual data processing.",
-      tags: ["SQL", "MySQL", "ERD", "Database Design"],
-      projectUrl: "#",
-      sourceUrl: "#",
-      theme: "ml"
-    },
-    {
-      title: "Sustainable Food Management System",
-      summary: "Android + Firebase app for pantry tracking, meal planning, and smart shopping list generation.",
-      description:
-        "Developed a full-stack Android application in Java with Firebase to manage 500+ food and meal records, including secure login, pantry tracking, and automated shopping list workflows. Added calorie-trend visualizations with MPAndroidChart and refactored core modules using Singleton, Observer, and Strategy patterns for cleaner long-term architecture.",
-      tags: ["Java", "Android", "Firebase", "Design Patterns"],
-      projectUrl: "#",
-      sourceUrl: "#",
-      theme: "systems"
+      theme: "scram"
     },
     {
       title: "Ideal Course Mapping",
@@ -36,6 +70,28 @@ const portfolioData = {
       description:
         "This project assists students in identifying the optimal path to earning their degrees. By utilizing Microsoft Excel, data pertaining to majors and their corresponding courses was meticulously entered. Python was then employed to organize this data into a format suitable for Curricular Analytics, which facilitated the visualization and analysis of the information. Curricular Analytics enabled students to effectively plan their future college courses, empowering them to make informed decisions and graduate on schedule.",
       tags: ["Python", "Data Engineering", "Graph Modeling", "Leadership"],
+      details: {
+        overview:
+          "Ideal Course Mapping helps students plan efficient degree pathways by organizing curriculum data and visualizing prerequisite structure.",
+        features: [
+          "Structured major/course dataset built from curriculum requirements.",
+          "Python pipeline that transforms raw curriculum data for analysis.",
+          "Curricular Analytics visualizations for course dependency planning.",
+          "Student-facing planning support to improve long-term scheduling."
+        ],
+        challenges: [
+          "Collecting and normalizing many curriculum records accurately.",
+          "Mapping prerequisite relationships in a usable graph structure.",
+          "Keeping transformed data consistent across majors and updates.",
+          "Presenting complex pathways in a way students can act on quickly."
+        ],
+        learnings: [
+          "Improved practical data-pipeline design with Python.",
+          "Strengthened graph-thinking for curriculum dependency analysis.",
+          "Learned to connect technical outputs to real student outcomes.",
+          "Gained experience balancing data quality with project velocity."
+        ]
+      },
       projectUrl: "#",
       sourceUrl: "#",
       theme: "ops"
@@ -75,16 +131,30 @@ const portfolioData = {
     Languages: ["Java", "Python", "JavaScript", "TypeScript", "SQL", "C", "HTML/CSS"],
     "Frameworks & Tools": [
       "Playwright",
+      "Cypress",
       "Gauge",
       "Taiko",
+      "React",
+      "Node.js",
       "Firebase",
       "GitHub Actions",
       "Jira",
       "Looker Studio",
       "Git",
-      "MySQL"
+      "MySQL",
+      "Neo4j",
+      "AWS CloudWatch",
+      "TensorFlow"
     ],
-    Concepts: ["Data Structures", "Algorithms", "OOP", "Databases", "CI/CD", "Testing Automation"],
+    Concepts: [
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+      "Databases",
+      "CI/CD",
+      "Testing Automation",
+      "Prompt Engineering"
+    ],
     Leadership: ["Vietnamese Student Association (Vice President)"]
   }
 };
@@ -135,7 +205,7 @@ const menuClock = document.querySelector("[data-menu-clock]");
 let topZIndex = 10;
 
 /** Rebound in initAboutProseSteps; used when About window maximize state changes */
-let refreshAboutProseSteps = () => {};
+let refreshAboutProseSteps = () => { };
 
 function isDesktopWindowChrome() {
   return window.matchMedia("(min-width: 981px)").matches;
@@ -199,6 +269,10 @@ function teardownWindowLayout(el) {
     el.style.removeProperty("left");
     el.style.removeProperty("top");
     el.style.removeProperty("transform");
+    // Also forget any custom size, so the window reopens at its default size.
+    el.style.removeProperty("width");
+    el.style.removeProperty("height");
+    el.classList.remove("is-resized");
   }
 }
 
@@ -423,6 +497,39 @@ function initProjectsTabs() {
   tabs.push(overviewTab);
 
   portfolioData.projects.forEach((project, i) => {
+    const isSpooky = project.title.toLowerCase() === "spooky scary scram";
+    const primaryCtaLabel = isSpooky ? "play game" : "view project";
+    const primaryCta =
+      project.projectUrl && project.projectUrl !== "#"
+        ? `<a class="button button-primary" href="${project.projectUrl}" target="_blank" rel="noopener noreferrer">${primaryCtaLabel}</a>`
+        : "";
+    const sourceCta =
+      project.sourceUrl && project.sourceUrl !== "#"
+        ? `<a class="button button-secondary" href="${project.sourceUrl}" target="_blank" rel="noopener noreferrer">source</a>`
+        : "";
+
+    const detailsSection =
+      project.details
+        ? `
+      <section class="project-case-study">
+        <p class="project-case-study__overview">${project.details.overview}</p>
+        <div class="project-case-study__grid">
+          <article class="project-case-study__card">
+            <h3>Features</h3>
+            <ul>${project.details.features.map((item) => `<li>${item}</li>`).join("")}</ul>
+          </article>
+          <article class="project-case-study__card">
+            <h3>Challenges</h3>
+            <ul>${project.details.challenges.map((item) => `<li>${item}</li>`).join("")}</ul>
+          </article>
+          <article class="project-case-study__card">
+            <h3>Learnings</h3>
+            <ul>${project.details.learnings.map((item) => `<li>${item}</li>`).join("")}</ul>
+          </article>
+        </div>
+      </section>`
+        : "";
+
     const panel = document.createElement("section");
     panel.className = "projects-tab-panel";
     panel.setAttribute("role", "tabpanel");
@@ -435,9 +542,10 @@ function initProjectsTabs() {
       <h2>${project.title}</h2>
       <p class="large-copy">${project.description}</p>
       <div class="tag-row">${createTags(project.tags)}</div>
+      ${detailsSection}
       <div class="action-row">
-        <a class="button button-primary" href="${project.projectUrl}">view project</a>
-        <a class="button button-secondary" href="${project.sourceUrl}">source</a>
+        ${primaryCta}
+        ${sourceCta}
       </div>
     `;
     panelsHost.appendChild(panel);
@@ -632,7 +740,8 @@ function initWindowDragging() {
     const chrome = e.target.closest("[data-window-chrome]");
     if (!chrome) return;
     if (e.target.closest(".traffic-light")) return;
-    if (e.target.closest("[data-window-tabs]")) return;
+    // Clicking a tab switches sections; the empty space beside the tabs drags the window.
+    if (e.target.closest(".about-tabs__tab")) return;
 
     const win = chrome.closest(".desktop-window");
     if (!win || win.classList.contains("closed") || win.classList.contains("minimized")) return;
@@ -679,6 +788,77 @@ function initWindowDragging() {
     document.addEventListener("pointerup", onUp);
   });
 }
+
+/** Lets every window be resized from its edges and corners; the opposite side stays put. */
+function initWindowResizing() {
+  if (!windowLayer) return;
+
+  const MIN_WIDTH = 360;
+  const MIN_HEIGHT = 360; // matches min-height on .desktop-window
+  const directions = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
+
+  // Keeps a value between min and max.
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+  function startResize(e, win, handle, dir) {
+    if (e.button !== 0 || !isDesktopWindowChrome()) return;
+    if (win.classList.contains("is-maximized")) return;
+    e.preventDefault();
+
+    // Where everything was when the mouse was pressed.
+    const start = win.getBoundingClientRect();
+    const layerRect = windowLayer.getBoundingClientRect();
+    const menuBottom = document.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 0;
+
+    function onMove(ev) {
+      const dx = ev.clientX - e.clientX;
+      const dy = ev.clientY - e.clientY;
+      let { left, right, top, bottom } = start;
+
+      // Move only the side(s) being dragged.
+      if (dir.includes("e")) {
+        right = clamp(right + dx, left + MIN_WIDTH, Math.max(window.innerWidth, start.right));
+      }
+      if (dir.includes("w")) {
+        left = clamp(left + dx, Math.min(0, start.left), right - MIN_WIDTH);
+      }
+      if (dir.includes("s")) {
+        bottom = clamp(bottom + dy, top + MIN_HEIGHT, Math.max(window.innerHeight, start.bottom));
+      }
+      if (dir.includes("n")) {
+        top = clamp(top + dy, Math.min(menuBottom, start.top), bottom - MIN_HEIGHT);
+      }
+
+      // Windows are positioned by their center, so left/top are midpoints.
+      win.classList.add("is-resized");
+      win.style.width = `${right - left}px`;
+      win.style.height = `${bottom - top}px`;
+      win.style.left = `${(left + right) / 2 - layerRect.left}px`;
+      win.style.top = `${(top + bottom) / 2 - layerRect.top}px`;
+    }
+
+    // Keep following the mouse even if it gets ahead of the edge.
+    handle.setPointerCapture(e.pointerId);
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener(
+      "lostpointercapture",
+      () => handle.removeEventListener("pointermove", onMove),
+      { once: true }
+    );
+  }
+
+  windows.forEach((win) => {
+    directions.forEach((dir) => {
+      const handle = document.createElement("div");
+      handle.className = `window-resize window-resize--${dir}`;
+      handle.setAttribute("aria-hidden", "true");
+      handle.addEventListener("pointerdown", (e) => startResize(e, win, handle, dir));
+      win.appendChild(handle);
+    });
+  });
+}
+
+initWindowResizing();
 
 windows.forEach((windowElement) => {
   windowElement.addEventListener("pointerdown", () => {
@@ -764,7 +944,7 @@ function initStarfield() {
   }
 
   function layoutStars(cssWidth, cssHeight) {
-    const count = Math.min(680, Math.max(90, Math.floor((cssWidth * cssHeight) / 5500)));
+    const count = Math.min(980, Math.max(130, Math.floor((cssWidth * cssHeight) / 3800)));
     stars = Array.from({ length: count }, () => {
       const big = Math.random() < 0.09;
       const r = big ? Math.random() * 1.5 + 2.65 : Math.random() * 1.22 + 1.22;
@@ -1081,9 +1261,389 @@ function initAboutProseSteps() {
   render();
 }
 
+function initAboutConstellation() {
+  const root = document.querySelector("[data-about-constellation]");
+  const sky = root?.querySelector("[data-about-constellation-sky]");
+  const nodesHost = root?.querySelector("[data-about-constellation-nodes]");
+  const canvas = root?.querySelector("[data-about-constellation-canvas]");
+  const ctx = canvas?.getContext("2d");
+  if (!sky || !nodesHost || !ctx) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPIN = reducedMotion ? 0 : 0.0002; // rotation speed (higher = faster)
+  const SLOW_SPIN = 0.12; // share of that speed kept while the mouse is near a star
+  const TILT = reducedMotion ? 0 : 0.12; // how far the cluster leans toward the mouse
+  const DRAG_TURN = 0.005; // how far the cluster turns per pixel dragged
+  const MAX_PITCH = 1.2; // how far it can be tipped up or down (1.57 = straight up)
+  const LINKS_PER_STAR = 3; // each star joins this many of its nearest neighbors
+  const DUST_COUNT = 140; // tiny unlabeled stars
+  const SHOWCASE_TIME = 4000; // how long each skill is highlighted when the mouse is away, in ms
+  const SHOWCASE_DELAY = 1500; // wait after the mouse leaves before highlighting starts, in ms
+  const SHOWCASE_SPIN = 0.6; // share of the normal rotation speed while highlighting
+  const SHOWCASE_GLIDE = 0.045; // how quickly the light drifts to the next skill (lower = slower)
+  const SHOWCASE_FADE = 0.035; // how quickly skills brighten and dim (lower = softer)
+
+  // 1. Collect skills. Keys match portfolioData.skills; groups not listed here get no stars.
+  const categories = {
+    Languages: { label: "language", rgb: "124, 180, 255" },
+    "Frameworks & Tools": { label: "tool", rgb: "232, 204, 122" },
+    Concepts: { label: "concept", rgb: "190, 160, 255" }
+  };
+  const stars = Object.entries(categories).flatMap(([group, { label, rgb }]) =>
+    (portfolioData.skills[group] ?? []).map((name) => ({ name, category: label, rgb, lit: 0 }))
+  );
+
+  const randomBetween = (min, max) => min + Math.random() * (max - min);
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+  // A random 3D point between two distances from the center of the cluster.
+  function randomPoint(minRadius, maxRadius) {
+    const angle = randomBetween(0, Math.PI * 2);
+    const up = randomBetween(-1, 1);
+    const ring = Math.sqrt(1 - up * up);
+    const radius = randomBetween(minRadius, maxRadius);
+    return { x: Math.cos(angle) * ring * radius, y: up * radius, z: Math.sin(angle) * ring * radius };
+  }
+
+  // 2. Place stars in a loose ball. Each one tries several random spots and keeps the one
+  //    farthest from the stars already placed.
+  const SPOTS_TO_TRY = 20;
+  stars.forEach((star, i) => {
+    const placed = stars.slice(0, i);
+    let bestGap = -1;
+    for (let attempt = 0; attempt < SPOTS_TO_TRY; attempt++) {
+      const spot = randomPoint(0.55, 1);
+      const gap = Math.min(...placed.map((other) => distance(spot, other)));
+      if (gap > bestGap) {
+        bestGap = gap;
+        Object.assign(star, spot);
+      }
+    }
+  });
+
+  const dust = Array.from({ length: DUST_COUNT }, () => ({
+    ...randomPoint(0.3, 1.4),
+    size: randomBetween(0.4, 1.1)
+  }));
+
+  // 3. Connect stars: every possible pair, shortest first.
+  const pairs = stars
+    .flatMap((a, i) => stars.slice(i + 1).map((b) => ({ a, b, length: distance(a, b) })))
+    .sort((p, q) => p.length - q.length);
+
+  // Join the nearest unconnected star until all of them are linked.
+  const links = new Set();
+  const connected = new Set(stars.slice(0, 1));
+  while (connected.size < stars.length) {
+    const next = pairs.find(({ a, b }) => connected.has(a) !== connected.has(b));
+    links.add(next);
+    connected.add(next.a).add(next.b);
+  }
+
+  // Then link every star to its nearest neighbors (the Set ignores repeats).
+  stars.forEach((star) => {
+    pairs
+      .filter(({ a, b }) => a === star || b === star)
+      .slice(0, LINKS_PER_STAR)
+      .forEach((pair) => links.add(pair));
+  });
+
+  // Draw the stars.
+  nodesHost.replaceChildren();
+  stars.forEach((star) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "about-constellation__node";
+    button.setAttribute("aria-label", `${star.name}, ${star.category}`);
+    button.style.setProperty("--star-rgb", star.rgb);
+    button.style.setProperty("--star-size", `${randomBetween(3.5, 7).toFixed(1)}px`);
+    button.style.setProperty("--twinkle", `${randomBetween(3, 6).toFixed(1)}s`);
+    button.style.setProperty("--delay", `${randomBetween(-6, 0).toFixed(1)}s`);
+
+    const dot = document.createElement("span");
+    dot.className = "about-constellation__star";
+
+    const label = document.createElement("span");
+    label.className = "about-constellation__label";
+    label.textContent = star.name;
+
+    const category = document.createElement("span");
+    category.className = "about-constellation__category";
+    category.textContent = star.category;
+
+    label.appendChild(category);
+    button.append(dot, label);
+    nodesHost.appendChild(button);
+    star.el = button;
+  });
+
+  // 4. A soft light follows the mouse, and stars brighten as it gets close.
+  const REACH = 170; // how far the light spreads, in px
+  const GLIDE = 0.1; // how closely the light follows the mouse (lower = more trailing)
+  const FADE = 0.07; // how quickly brightness changes (lower = softer)
+  const LABEL_RANGE = 44; // how near the mouse must be for a star to show its name, in px
+  const CAMERA = 3; // viewing distance (lower = stronger 3D effect)
+
+  const mouse = { x: 0, y: 0 };
+  const light = { x: 0, y: 0, strength: 0 };
+  const tilt = { x: 0, y: 0 };
+  let lightOn = false;
+  let frameId = null;
+  let lastTime = 0;
+  const drag = { on: false, x: 0, y: 0 }; // x/y = pixels dragged since the last frame
+  let angle = 0; // left/right rotation
+  let pitch = 0; // up/down rotation, changed only by dragging
+  let speed = SPIN;
+  let active = null; // star showing its label
+  let focused = null; // star selected with the keyboard
+  let showcased = null; // star highlighted automatically while the mouse is away
+  let nextShowcaseAt = 0;
+
+  // Turns a 3D point with the cluster, then flattens it to a spot on screen.
+  function project(point, width, height) {
+    const radiusX = width * 0.43;
+    const radiusY = Math.min(height * 0.43, radiusX * 1.25);
+    const turn = angle + tilt.x;
+    const x = point.x * Math.cos(turn) + point.z * Math.sin(turn);
+    const turnedZ = point.z * Math.cos(turn) - point.x * Math.sin(turn);
+    const lean = pitch + tilt.y;
+    const y = point.y * Math.cos(lean) - turnedZ * Math.sin(lean);
+    const z = point.y * Math.sin(lean) + turnedZ * Math.cos(lean);
+    point.scale = CAMERA / (CAMERA - z); // nearer = larger
+    point.depth = Math.min(1, Math.max(0, (z + 1) / 2)); // 0 = back, 1 = front
+    point.px = width / 2 + x * radiusX * point.scale;
+    point.py = height / 2 + y * radiusY * point.scale;
+  }
+
+  // Brightness from the light: 1 at its center, fading to 0 at REACH.
+  function lightAt(point) {
+    const closeness = Math.max(0, 1 - Math.hypot(point.px - light.x, point.py - light.y) / REACH);
+    return closeness * closeness * (3 - 2 * closeness) * light.strength;
+  }
+
+  // While nobody is using the map, highlight one skill at a time near the front.
+  function updateShowcase(now) {
+    if (lightOn || focused || drag.on) {
+      showcased = null;
+      nextShowcaseAt = now + SHOWCASE_DELAY;
+      return;
+    }
+    if (now < nextShowcaseAt) return;
+
+    // Look ahead to halfway through the highlight, aiming slightly left of center so the
+    // star drifts toward the middle and its label has room on the right.
+    const turn = angle + tilt.x + (SPIN * SHOWCASE_SPIN * SHOWCASE_TIME) / 2 + 0.25;
+    const lean = pitch + tilt.y;
+    const futureDepth = (star) =>
+      star.y * Math.sin(lean) + (star.z * Math.cos(turn) - star.x * Math.sin(turn)) * Math.cos(lean);
+
+    // Nearest to the front wins, with a penalty for each time a skill has been shown.
+    const score = (star) => futureDepth(star) - 0.25 * (star.timesShown ?? 0);
+    const others = stars.filter((star) => star !== showcased);
+    const inFront = others.filter((star) => futureDepth(star) > 0.1);
+    const choices = inFront.length ? inFront : others;
+    if (!choices.length) return;
+
+    showcased = choices.reduce((best, star) => (score(star) > score(best) ? star : best));
+    showcased.timesShown = (showcased.timesShown ?? 0) + 1;
+    nextShowcaseAt = now + SHOWCASE_TIME;
+
+    // If the light had faded out, start it at the star instead of sliding across the map.
+    if (light.strength < 0.05) {
+      light.x = showcased.px;
+      light.y = showcased.py;
+    }
+  }
+
+  function findActiveStar() {
+    if (focused) return focused;
+    if (!lightOn || drag.on) return showcased;
+    let best = null;
+    let bestScore = Infinity;
+    stars.forEach((star) => {
+      const gap = Math.hypot(star.px - mouse.x, star.py - mouse.y);
+      if (gap > LABEL_RANGE) return;
+      // Prefer stars in front, and stick with the current one so labels don't flicker.
+      const score = gap - star.depth * 10 - (star === active ? 10 : 0);
+      if (score < bestScore) {
+        best = star;
+        bestScore = score;
+      }
+    });
+    return best;
+  }
+
+  function drawCanvas(width, height) {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    dust.forEach((speck) => {
+      const alpha = 0.12 + 0.3 * speck.depth + 0.45 * lightAt(speck);
+      ctx.fillStyle = `rgba(214, 228, 255, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(speck.px, speck.py, speck.size * speck.scale, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Lines blend between their stars' colors; nearer and better-lit ends are brighter.
+    const lineColor = (star) => `rgba(${star.rgb}, ${(0.07 + 0.25 * star.depth + 0.5 * star.lit).toFixed(3)})`;
+    links.forEach(({ a, b }) => {
+      const gradient = ctx.createLinearGradient(a.px, a.py, b.px, b.py);
+      gradient.addColorStop(0, lineColor(a));
+      gradient.addColorStop(1, lineColor(b));
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 0.5 + 0.35 * (a.depth + b.depth);
+      ctx.beginPath();
+      ctx.moveTo(a.px, a.py);
+      ctx.lineTo(b.px, b.py);
+      ctx.stroke();
+    });
+  }
+
+  function animate(now) {
+    frameId = requestAnimationFrame(animate);
+    const width = sky.clientWidth;
+    const height = sky.clientHeight;
+    if (!width || !height) return;
+    const elapsed = Math.min(now - lastTime, 50); // avoids a jump after a pause
+    lastTime = now;
+
+    // Ease the spin, tilt and light part of the way to their targets, so everything glides.
+    if (drag.on) {
+      // Turn with the mouse, and remember the speed so letting go carries on smoothly.
+      const turned = drag.x * DRAG_TURN;
+      angle += turned;
+      pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch - drag.y * DRAG_TURN));
+      speed += (turned / Math.max(elapsed, 1) - speed) * 0.3;
+      drag.x = 0;
+      drag.y = 0;
+    } else {
+      const spinShare = showcased ? SHOWCASE_SPIN : active ? SLOW_SPIN : 1;
+      speed += (SPIN * spinShare - speed) * FADE;
+      angle += speed * elapsed;
+    }
+    tilt.x += ((lightOn ? (mouse.x / width - 0.5) * 2 * TILT : 0) - tilt.x) * 0.04;
+    tilt.y += ((lightOn ? (0.5 - mouse.y / height) * 2 * TILT : 0) - tilt.y) * 0.04;
+
+    stars.forEach((star) => project(star, width, height));
+    dust.forEach((speck) => project(speck, width, height));
+
+    updateShowcase(now);
+    const followed = focused ?? showcased;
+    if (followed) {
+      mouse.x = followed.px;
+      mouse.y = followed.py;
+    }
+    // Softer transitions for the automatic showcase, quicker ones for the mouse.
+    const glide = showcased ? SHOWCASE_GLIDE : GLIDE;
+    const fade = showcased ? SHOWCASE_FADE : FADE;
+    sky.classList.toggle("is-showcasing", Boolean(showcased));
+    light.x += (mouse.x - light.x) * glide;
+    light.y += (mouse.y - light.y) * glide;
+    light.strength += ((lightOn || showcased ? 1 : 0) - light.strength) * fade;
+    sky.style.setProperty("--glow-x", `${light.x.toFixed(1)}px`);
+    sky.style.setProperty("--glow-y", `${light.y.toFixed(1)}px`);
+    sky.style.setProperty("--glow-strength", light.strength.toFixed(3));
+
+    const next = findActiveStar();
+    if (next && next !== active) {
+      // Open the label toward the middle so it isn't cut off.
+      next.el.classList.toggle("about-constellation__node--flip", next.px > width * 0.55);
+    }
+    active = next;
+
+    stars.forEach((star) => {
+      const goal = star === active ? 1 : lightAt(star);
+      star.lit += (goal - star.lit) * fade;
+      const { style, classList } = star.el;
+      style.transform = `translate(${star.px.toFixed(2)}px, ${star.py.toFixed(2)}px) translate(-50%, -50%)`;
+      style.opacity = Math.max(0.3 + 0.5 * star.depth, star.lit).toFixed(3);
+      style.zIndex = star === active ? 200 : Math.round(star.depth * 100);
+      style.setProperty("--depth-scale", star.scale.toFixed(3));
+      style.setProperty("--lit", star.lit.toFixed(3));
+      classList.toggle("is-active", star === active);
+    });
+
+    drawCanvas(width, height);
+  }
+
+  function pointLightAt(x, y) {
+    mouse.x = x;
+    mouse.y = y;
+    // If the light was off, start it here instead of sliding in from its old spot.
+    if (!lightOn && light.strength < 0.05) {
+      light.x = x;
+      light.y = y;
+    }
+    lightOn = true;
+  }
+
+  function followPointer(e) {
+    focused = null;
+    const rect = sky.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (drag.on) {
+      drag.x += x - mouse.x;
+      drag.y += y - mouse.y;
+    }
+    pointLightAt(x, y);
+  }
+
+  sky.addEventListener("pointermove", followPointer);
+
+  // Press and drag to rotate the cluster.
+  sky.addEventListener("pointerdown", (e) => {
+    followPointer(e);
+    if (e.button !== 0) return;
+    drag.on = true;
+    drag.x = 0;
+    drag.y = 0;
+    sky.classList.add("is-dragging");
+    sky.setPointerCapture(e.pointerId); // keep rotating even if the mouse leaves the map
+  });
+  sky.addEventListener("lostpointercapture", () => {
+    drag.on = false;
+    sky.classList.remove("is-dragging");
+  });
+  sky.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") lightOn = false; // on touch, keep the tapped star lit
+  });
+
+  // Keyboard: tabbing to a star moves the light to it and follows it as it turns.
+  stars.forEach((star) => {
+    star.el.addEventListener("focus", () => {
+      if (!star.el.matches(":focus-visible")) return;
+      focused = star;
+      pointLightAt(star.px ?? 0, star.py ?? 0);
+    });
+    star.el.addEventListener("blur", () => {
+      focused = null;
+      if (!sky.matches(":hover")) lightOn = false;
+    });
+  });
+
+  // Only animate while the map is on screen.
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && frameId === null) {
+      frameId = requestAnimationFrame(animate);
+    } else if (!entry.isIntersecting && frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+  }).observe(sky);
+}
+
 /**
  * Maximised windows sit at `top: var(--menu-bar-height)`. Matching that variable to the
- * rendered `.top-bar` removes the hairline strip when `(2.5rem)` does not equal the menu height.
+ * rendered `.top-bar` removes the hairline strip when the CSS fallback does not equal the menu height.
  */
 function initMenuBarHeightSync() {
   const bar = document.querySelector(".top-bar");
@@ -1110,5 +1670,6 @@ function initMenuBarHeightSync() {
 initMenuBarHeightSync();
 initDockMagnification();
 initAboutProseSteps();
+initAboutConstellation();
 initWindowDragging();
 initStarfield();

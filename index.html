@@ -166,6 +166,23 @@
               </div>
             </div>
           </div>
+          <aside class="about-layout__feature" aria-label="Interactive skill constellation">
+            <div class="about-constellation" data-about-constellation>
+              <div class="about-constellation__head">
+                <p class="eyebrow">skill constellation</p>
+                <p class="about-constellation__hint">hover a star or drag to rotate</p>
+              </div>
+              <!-- Stars and lines are drawn by initAboutConstellation() in script.js -->
+              <div class="about-constellation__sky" data-about-constellation-sky>
+                <canvas
+                  class="about-constellation__canvas"
+                  aria-hidden="true"
+                  data-about-constellation-canvas
+                ></canvas>
+                <div class="about-constellation__nodes" data-about-constellation-nodes></div>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -192,7 +209,6 @@
                   <p class="eyebrow">Featured Projects</p>
                   <h2 id="projects-title">Selected Work</h2>
                 </div>
-                <p>Professional project cards generated from one editable data object in <code>script.js</code>.</p>
               </div>
               <div class="project-grid" data-project-grid></div>
             </section>
@@ -252,7 +268,6 @@
               <p class="eyebrow">Skills</p>
               <h2 id="skills-title">Technical Toolkit</h2>
             </div>
-            <p>Grouped clusters for fast recruiter scanning. No skill bars, just clear chips.</p>
           </div>
           <div class="skills-grid" data-skills-grid></div>
         </div>
