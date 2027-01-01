@@ -1,6 +1,39 @@
 const portfolioData = {
   projects: [
     {
+      title: "SmartPathAI",
+      summary: "An AI study assistant that turns uploaded PDFs into interactive knowledge graphs, then quizzes students and tracks which topics need review.",
+      description:
+        "SmartPathAI helps students study from their own material. Upload a PDF and the app builds a knowledge graph of its topics, which students can search, ask a chatbot about, and be quizzed on. As a team lead and backend developer, I led the effort to restructure the 100+ node graph, engineering LLM prompts that organize each topic into prerequisite subtopics. I also designed adaptive node sizing and a deduplication system that cut the total node count by 50%.",
+      tags: ["Neo4j", "Cypher", "React", "TypeScript", "Prompt Engineering", "Leadership"],
+      details: {
+        overview:
+          "SmartPathAI connects studying and self-testing: the team's app maps out what a document covers, quizzes students on it, and shows them what to review next.",
+        features: [
+          "Turns uploaded PDFs into knowledge graphs tailored to each subject.",
+          "Keyword and semantic search that finds related concepts, even without an exact match.",
+          "A chatbot that uses the graph to answer questions and explain concepts.",
+          "Custom quizzes with hints, plus a profile that tracks confidence and topics to review."
+        ],
+        challenges: [
+          "Restructuring a graph of 100+ nodes so it could support a guided study path.",
+          "Getting LLM prompts to produce a clear hierarchy of prerequisites instead of a loose web of topics.",
+          "Finding and merging identical nodes, which cut the total node count by 50%.",
+          "Replacing hardcoded node sizes with sizes that adapt to how connected each topic is."
+        ],
+        learnings: [
+          "Learned how much prompt structure affects LLM output, and to refine prompts through repeated testing.",
+          "Gained hands-on experience modeling prerequisites and relationships in Neo4j and Cypher.",
+          "Saw how removing duplicate nodes can make a large graph clearer and more useful.",
+          "Strengthened how I lead a team, from splitting up work to keeping everyone moving toward one goal."
+        ]
+      },
+      projectUrl: "#",
+      sourceUrl: "#",
+      theme: "smartpath",
+      scene: "smartpath"
+    },
+    {
       title: "echoAI",
       summary: "An offline Android accessibility assistant for deaf and hard-of-hearing users that classifies urgent sounds and localizes their direction in real time.",
       description:
@@ -104,6 +137,13 @@ const portfolioData = {
       meta: "B.S. Computer Science, Minor in Fintech & Mathematics, GPA 4.0",
       body:
         "Coursework and project work focused on software engineering, systems, and applied computing with a strong emphasis on technical rigor."
+    },
+    {
+      date: "May 2026 - Aug 2026",
+      title: "Software Engineering Intern",
+      meta: "IBM - Guardium, Lowell, MA",
+      body:
+        "Built an end-to-end test automation framework integrated into CI/CD, cutting daily backup/restore validation from 45 minutes to under 1 minute and becoming the team's standard testing method for 10+ engineers; designed a JSON-config-driven test architecture covering 6 backup protocols; and orchestrated a Node.js, Cypress, and Python pipeline that reduced failure diagnosis from 30 to 5 minutes."
     },
     {
       date: "June 2025 - Aug 2025",
@@ -514,18 +554,16 @@ function initProjectsTabs() {
       <section class="project-case-study">
         <p class="project-case-study__overview">${project.details.overview}</p>
         <div class="project-case-study__grid">
+          ${["features", "challenges", "learnings"]
+            .filter((section) => project.details[section]?.length)
+            .map(
+              (section) => `
           <article class="project-case-study__card">
-            <h3>Features</h3>
-            <ul>${project.details.features.map((item) => `<li>${item}</li>`).join("")}</ul>
-          </article>
-          <article class="project-case-study__card">
-            <h3>Challenges</h3>
-            <ul>${project.details.challenges.map((item) => `<li>${item}</li>`).join("")}</ul>
-          </article>
-          <article class="project-case-study__card">
-            <h3>Learnings</h3>
-            <ul>${project.details.learnings.map((item) => `<li>${item}</li>`).join("")}</ul>
-          </article>
+            <h3>${section[0].toUpperCase() + section.slice(1)}</h3>
+            <ul>${project.details[section].map((item) => `<li>${item}</li>`).join("")}</ul>
+          </article>`
+            )
+            .join("")}
         </div>
       </section>`
         : "";
@@ -536,12 +574,31 @@ function initProjectsTabs() {
     panel.id = `projects-tabpanel-project-${i}`;
     panel.dataset.projectPanelId = `project-${i}`;
     panel.hidden = true;
-    panel.innerHTML = `
-      <div class="panel-preview ${project.theme}" aria-hidden="true"></div>
+    const intro = `
       <p class="eyebrow">Project</p>
       <h2>${project.title}</h2>
       <p class="large-copy">${project.description}</p>
-      <div class="tag-row">${createTags(project.tags)}</div>
+      <div class="tag-row">${createTags(project.tags)}</div>`;
+    // Projects with an animated scene show it to the right of the description.
+    const hero = project.scene
+      ? `
+      <div class="project-hero">
+        <div class="project-hero__text">${intro}</div>
+        <div class="about-constellation project-hero__scene" data-project-scene="${project.scene}">
+          <div class="about-constellation__head">
+            <p class="eyebrow">dsa study path</p>
+            <p class="about-constellation__hint">hover a star or drag to rotate</p>
+          </div>
+          <div class="about-constellation__sky" data-about-constellation-sky>
+            <canvas class="about-constellation__canvas" aria-hidden="true" data-about-constellation-canvas></canvas>
+            <div class="about-constellation__nodes" data-about-constellation-nodes></div>
+          </div>
+        </div>
+      </div>`
+      : intro;
+    panel.innerHTML = `
+      <div class="panel-preview ${project.theme}" aria-hidden="true"></div>
+      ${hero}
       ${detailsSection}
       <div class="action-row">
         ${primaryCta}
@@ -1261,8 +1318,29 @@ function initAboutProseSteps() {
   render();
 }
 
+/** Builds constellation stars from groups of names that share a category and color. */
+function makeConstellationStars(groups) {
+  return groups.flatMap(({ label, rgb, names }) =>
+    (names ?? []).map((name) => ({ name, category: label, rgb, lit: 0 }))
+  );
+}
+
+/** The skills map in the About window. Add a skill to portfolioData.skills and it gets a star. */
 function initAboutConstellation() {
-  const root = document.querySelector("[data-about-constellation]");
+  const { skills } = portfolioData;
+  const stars = makeConstellationStars([
+    { label: "language", rgb: "124, 180, 255", names: skills.Languages },
+    { label: "tool", rgb: "232, 204, 122", names: skills["Frameworks & Tools"] },
+    { label: "concept", rgb: "190, 160, 255", names: skills.Concepts }
+  ]);
+  initConstellation(document.querySelector("[data-about-constellation]"), stars);
+}
+
+/**
+ * Draws a rotating 3D constellation. Used by the skills map and the SmartPathAI tab.
+ * routes (optional) are lists of star names; a gold path travels along each one in turn.
+ */
+function initConstellation(root, stars, routes = []) {
   const sky = root?.querySelector("[data-about-constellation-sky]");
   const nodesHost = root?.querySelector("[data-about-constellation-nodes]");
   const canvas = root?.querySelector("[data-about-constellation-canvas]");
@@ -1283,15 +1361,16 @@ function initAboutConstellation() {
   const SHOWCASE_GLIDE = 0.045; // how quickly the light drifts to the next skill (lower = slower)
   const SHOWCASE_FADE = 0.035; // how quickly skills brighten and dim (lower = softer)
 
-  // 1. Collect skills. Keys match portfolioData.skills; groups not listed here get no stars.
-  const categories = {
-    Languages: { label: "language", rgb: "124, 180, 255" },
-    "Frameworks & Tools": { label: "tool", rgb: "232, 204, 122" },
-    Concepts: { label: "concept", rgb: "190, 160, 255" }
-  };
-  const stars = Object.entries(categories).flatMap(([group, { label, rgb }]) =>
-    (portfolioData.skills[group] ?? []).map((name) => ({ name, category: label, rgb, lit: 0 }))
+  const TRAVEL_TIME = 1600; // how long the gold path takes to reach the next star, in ms
+  const PATH_FADE_TIME = 1200; // how long a finished path takes to fade out, in ms
+  const PATH_RGB = "232, 204, 122";
+
+  // 1. Turn route names into stars, and list each pair of stars a path travels between.
+  const paths = routes.map((names) =>
+    names.map((name) => stars.find((star) => star.name === name)).filter(Boolean)
   );
+  const pathSteps = paths.flatMap((path) => path.slice(1).map((star, i) => [path[i], star]));
+  const followsPath = paths.length > 0 && !reducedMotion;
 
   const randomBetween = (min, max) => min + Math.random() * (max - min);
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -1321,6 +1400,25 @@ function initAboutConstellation() {
     }
   });
 
+  // Swap stars around so each path makes short hops instead of crossing the whole cluster.
+  if (pathSteps.length) {
+    const swap = (a, b) => {
+      const { x, y, z } = a;
+      Object.assign(a, { x: b.x, y: b.y, z: b.z });
+      Object.assign(b, { x, y, z });
+    };
+    const totalLength = () => pathSteps.reduce((sum, [a, b]) => sum + distance(a, b), 0);
+    let shortest = totalLength();
+    for (let attempt = 0; attempt < 3000; attempt++) {
+      const a = stars[Math.floor(Math.random() * stars.length)];
+      const b = stars[Math.floor(Math.random() * stars.length)];
+      swap(a, b);
+      const length = totalLength();
+      if (length < shortest) shortest = length;
+      else swap(a, b);
+    }
+  }
+
   const dust = Array.from({ length: DUST_COUNT }, () => ({
     ...randomPoint(0.3, 1.4),
     size: randomBetween(0.4, 1.1)
@@ -1346,6 +1444,11 @@ function initAboutConstellation() {
       .filter(({ a, b }) => a === star || b === star)
       .slice(0, LINKS_PER_STAR)
       .forEach((pair) => links.add(pair));
+  });
+
+  // Every hop on a path gets a line too.
+  pathSteps.forEach((step) => {
+    links.add(pairs.find(({ a, b }) => step.includes(a) && step.includes(b)));
   });
 
   // Draw the stars.
@@ -1421,14 +1524,70 @@ function initAboutConstellation() {
     return closeness * closeness * (3 - 2 * closeness) * light.strength;
   }
 
-  // While nobody is using the map, highlight one skill at a time near the front.
-  function updateShowcase(now) {
+  // The gold path: reached counts stars visited (1.5 = halfway from the second to the third).
+  const journey = {
+    path: paths[0] ?? [],
+    time: 0,
+    reached: reducedMotion ? Infinity : 0, // with reduced motion, show the whole path
+    visible: 1,
+    traveling: false,
+    head: { px: 0, py: 0 }
+  };
+
+  // Moves the gold path along, stopping at each star, then starts the next route.
+  function updateJourney(elapsed) {
+    journey.time += elapsed;
+    const step = Math.floor(journey.time / SHOWCASE_TIME);
+    const timeInStep = journey.time % SHOWCASE_TIME;
+
+    if (step >= journey.path.length) {
+      showcased = null;
+      journey.traveling = false;
+      journey.visible = Math.max(0, 1 - timeInStep / PATH_FADE_TIME);
+      if (journey.visible === 0) {
+        journey.path = paths[(paths.indexOf(journey.path) + 1) % paths.length];
+        journey.time = 0;
+        journey.reached = 0;
+        journey.visible = 1;
+      }
+      return;
+    }
+
+    const progress = step === 0 ? 1 : Math.min(1, timeInStep / TRAVEL_TIME);
+    const share = progress * progress * (3 - 2 * progress);
+    const to = journey.path[step];
+    const from = journey.path[Math.max(0, step - 1)];
+    showcased = to;
+    journey.traveling = progress < 1;
+    journey.reached = step === 0 ? 0 : step - 1 + share;
+    journey.head.px = from.px + (to.px - from.px) * share;
+    journey.head.py = from.py + (to.py - from.py) * share;
+    if (light.strength < 0.05) {
+      light.x = journey.head.px;
+      light.y = journey.head.py;
+    }
+  }
+
+  // How fast to turn so the path's next star comes to the front, just left of center.
+  function speedTowardPath() {
+    const gap = Math.atan2(-showcased.x, showcased.z) - 0.15 - (angle + tilt.x);
+    const shortestGap = Math.atan2(Math.sin(gap), Math.cos(gap));
+    return Math.max(-0.0008, Math.min(0.0008, shortestGap * 0.0015));
+  }
+
+  // While nobody is using the map, follow the path or highlight one star at a time.
+  function updateShowcase(now, elapsed) {
     if (lightOn || focused || drag.on) {
       showcased = null;
+      journey.traveling = false;
       nextShowcaseAt = now + SHOWCASE_DELAY;
       return;
     }
     if (now < nextShowcaseAt) return;
+    if (followsPath) {
+      updateJourney(elapsed);
+      return;
+    }
 
     // Look ahead to halfway through the highlight, aiming slightly left of center so the
     // star drifts toward the middle and its label has room on the right.
@@ -1457,7 +1616,7 @@ function initAboutConstellation() {
 
   function findActiveStar() {
     if (focused) return focused;
-    if (!lightOn || drag.on) return showcased;
+    if (!lightOn || drag.on) return journey.traveling ? null : showcased;
     let best = null;
     let bestScore = Infinity;
     stars.forEach((star) => {
@@ -1505,6 +1664,38 @@ function initAboutConstellation() {
       ctx.lineTo(b.px, b.py);
       ctx.stroke();
     });
+
+    drawPath();
+  }
+
+  function drawPathGlow(x, y, size, alpha) {
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, size);
+    glow.addColorStop(0, `rgba(${PATH_RGB}, ${alpha.toFixed(3)})`);
+    glow.addColorStop(1, `rgba(${PATH_RGB}, 0)`);
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // The gold line as far as it has traveled, with a glow on each star it has reached.
+  function drawPath() {
+    const { path, reached, visible, traveling, head } = journey;
+    const strength = (star) => (0.35 + 0.55 * star.depth) * visible;
+    path.forEach((star, i) => {
+      if (reached < i || (i === 0 && journey.time === 0 && !reducedMotion)) return;
+      drawPathGlow(star.px, star.py, 18 * star.scale, 0.55 * strength(star));
+      const next = path[i + 1];
+      const share = Math.min(1, reached - i);
+      if (!next || share <= 0) return;
+      ctx.strokeStyle = `rgba(${PATH_RGB}, ${((strength(star) + strength(next)) / 2).toFixed(3)})`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(star.px, star.py);
+      ctx.lineTo(star.px + (next.px - star.px) * share, star.py + (next.py - star.py) * share);
+      ctx.stroke();
+    });
+    if (traveling) drawPathGlow(head.px, head.py, 11, 0.95 * visible);
   }
 
   function animate(now) {
@@ -1526,7 +1717,8 @@ function initAboutConstellation() {
       drag.y = 0;
     } else {
       const spinShare = showcased ? SHOWCASE_SPIN : active ? SLOW_SPIN : 1;
-      speed += (SPIN * spinShare - speed) * FADE;
+      const goalSpeed = followsPath && showcased ? speedTowardPath() : SPIN * spinShare;
+      speed += (goalSpeed - speed) * FADE;
       angle += speed * elapsed;
     }
     tilt.x += ((lightOn ? (mouse.x / width - 0.5) * 2 * TILT : 0) - tilt.x) * 0.04;
@@ -1535,8 +1727,8 @@ function initAboutConstellation() {
     stars.forEach((star) => project(star, width, height));
     dust.forEach((speck) => project(speck, width, height));
 
-    updateShowcase(now);
-    const followed = focused ?? showcased;
+    updateShowcase(now, elapsed);
+    const followed = focused ?? (followsPath && showcased ? journey.head : showcased);
     if (followed) {
       mouse.x = followed.px;
       mouse.y = followed.py;
@@ -1641,6 +1833,74 @@ function initAboutConstellation() {
   }).observe(sky);
 }
 
+/** SmartPathAI scene: a data structures and algorithms constellation with study paths. */
+function initSmartPathScene(root) {
+  const stars = makeConstellationStars([
+    {
+      label: "data structure",
+      rgb: "124, 180, 255",
+      names: [
+        "Arrays",
+        "Strings",
+        "Linked Lists",
+        "Stacks",
+        "Queues",
+        "Hash Tables",
+        "Binary Trees",
+        "Binary Search Trees",
+        "Heaps",
+        "Tries",
+        "Graphs",
+        "Union Find"
+      ]
+    },
+    {
+      label: "algorithm",
+      rgb: "110, 226, 208",
+      names: [
+        "Binary Search",
+        "Merge Sort",
+        "Quick Sort",
+        "Heap Sort",
+        "Breadth-First Search",
+        "Depth-First Search",
+        "Dijkstra's Algorithm",
+        "Topological Sort"
+      ]
+    },
+    {
+      label: "technique",
+      rgb: "190, 160, 255",
+      names: [
+        "Big-O Notation",
+        "Recursion",
+        "Two Pointers",
+        "Sliding Window",
+        "Divide and Conquer",
+        "Backtracking",
+        "Greedy Algorithms",
+        "Dynamic Programming"
+      ]
+    }
+  ]);
+
+  // Study paths, in learning order. Names must match the topics above.
+  const routes = [
+    ["Arrays", "Linked Lists", "Queues", "Graphs", "Breadth-First Search", "Dijkstra's Algorithm"],
+    ["Big-O Notation", "Recursion", "Divide and Conquer", "Merge Sort", "Quick Sort"],
+    ["Recursion", "Binary Trees", "Depth-First Search", "Backtracking", "Dynamic Programming"]
+  ];
+
+  initConstellation(root, stars, routes);
+}
+
+function initProjectScenes() {
+  const scenes = { smartpath: initSmartPathScene };
+  document.querySelectorAll("[data-project-scene]").forEach((root) => {
+    scenes[root.dataset.projectScene]?.(root);
+  });
+}
+
 /**
  * Maximised windows sit at `top: var(--menu-bar-height)`. Matching that variable to the
  * rendered `.top-bar` removes the hairline strip when the CSS fallback does not equal the menu height.
@@ -1671,5 +1931,6 @@ initMenuBarHeightSync();
 initDockMagnification();
 initAboutProseSteps();
 initAboutConstellation();
+initProjectScenes();
 initWindowDragging();
 initStarfield();
