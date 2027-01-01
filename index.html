@@ -70,15 +70,15 @@
             <span class="dock-icon" aria-hidden="true">CV</span>
             <span class="dock-label" aria-hidden="true">Resume</span>
           </a>
-          <a class="dock-item" href="https://github.com/johndoan" aria-label="Open GitHub profile">
+          <a class="dock-item" href="https://github.com/johndoan09" aria-label="Open GitHub profile">
             <span class="dock-icon" aria-hidden="true">GH</span>
             <span class="dock-label" aria-hidden="true">GitHub</span>
           </a>
-          <a class="dock-item" href="https://www.linkedin.com/in/johndoan/" aria-label="Open LinkedIn profile">
+          <a class="dock-item" href="https://www.linkedin.com/in/john-doan3/" aria-label="Open LinkedIn profile">
             <span class="dock-icon" aria-hidden="true">IN</span>
             <span class="dock-label" aria-hidden="true">LinkedIn</span>
           </a>
-          <a class="dock-item" href="mailto:john.doan@gatech.edu" aria-label="Email John Doan">
+          <a class="dock-item" href="mailto:johndoaneo@gmail.com" aria-label="Email John Doan">
             <span class="dock-icon" aria-hidden="true">@</span>
             <span class="dock-label" aria-hidden="true">Email</span>
           </a>
@@ -166,6 +166,23 @@
               </div>
             </div>
           </div>
+          <aside class="about-layout__feature" aria-label="Interactive skill constellation">
+            <div class="about-constellation" data-about-constellation>
+              <div class="about-constellation__head">
+                <p class="eyebrow">skill constellation</p>
+                <p class="about-constellation__hint">hover a star or drag to rotate</p>
+              </div>
+              <!-- Stars and lines are drawn by initAboutConstellation() in script.js -->
+              <div class="about-constellation__sky" data-about-constellation-sky>
+                <canvas
+                  class="about-constellation__canvas"
+                  aria-hidden="true"
+                  data-about-constellation-canvas
+                ></canvas>
+                <div class="about-constellation__nodes" data-about-constellation-nodes></div>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -192,9 +209,25 @@
                   <p class="eyebrow">Featured Projects</p>
                   <h2 id="projects-title">Selected Work</h2>
                 </div>
-                <p>Professional project cards generated from one editable data object in <code>script.js</code>.</p>
               </div>
-              <div class="project-grid" data-project-grid></div>
+              <!-- data-overview: "galaxy" shows the star map (cards in small windows), "cards" always shows cards -->
+              <div class="projects-overview" data-overview="galaxy">
+                <div class="about-constellation project-galaxy" data-project-scene="galaxy">
+                  <div class="about-constellation__head">
+                    <p class="eyebrow">selected work</p>
+                    <p class="about-constellation__hint">click a star to open its project</p>
+                  </div>
+                  <div class="about-constellation__sky" data-about-constellation-sky>
+                    <canvas class="about-constellation__canvas" aria-hidden="true" data-about-constellation-canvas></canvas>
+                    <div class="about-constellation__nodes" data-about-constellation-nodes></div>
+                  </div>
+                  <div class="project-galaxy__caption" aria-hidden="true" data-galaxy-caption>
+                    <strong data-galaxy-title>Four projects, one constellation</strong>
+                    <span data-galaxy-text>Hover a star to see which project it belongs to.</span>
+                  </div>
+                </div>
+                <div class="project-grid" data-project-grid></div>
+              </div>
             </section>
           </div>
         </div>
@@ -252,7 +285,6 @@
               <p class="eyebrow">Skills</p>
               <h2 id="skills-title">Technical Toolkit</h2>
             </div>
-            <p>Grouped clusters for fast recruiter scanning. No skill bars, just clear chips.</p>
           </div>
           <div class="skills-grid" data-skills-grid></div>
         </div>
@@ -283,7 +315,7 @@
             makes complex work easier to understand.
           </p>
           <div class="contact-cards">
-            <a href="mailto:john.doan@gatech.edu"><span>Email</span><strong>john.doan@gatech.edu</strong></a>
+            <a href="mailto:johndoaneo@gmail.com"><span>Email</span><strong>johndoaneo@gmail.com</strong></a>
           </div>
         </div>
       </section>
